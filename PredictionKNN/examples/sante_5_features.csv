@@ -1,0 +1,13 @@
+Age,Weight,Height,BloodPressure,Glucose,Class
+22,55,165,108,82,Healthy
+25,60,170,112,85,Healthy
+28,68,172,118,92,Healthy
+31,72,175,120,95,Healthy
+35,82,178,128,110,AtRisk
+39,88,180,135,118,AtRisk
+42,92,176,140,125,AtRisk
+45,96,174,145,132,AtRisk
+48,101,170,150,140,AtRisk
+52,105,168,155,148,AtRisk
+24,58,168,110,84,Healthy
+29,66,174,116,90,Healthy

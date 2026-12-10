@@ -1,0 +1,6 @@
+{
+  "name": "SmartPrep AI - Data Science Studio",
+  "description": "Plateforme professionnelle de Data Science: EDA, recommandations explicables par feature, SMOTE anti-leakage, entraînement ML, matrice de confusion et API de prédiction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

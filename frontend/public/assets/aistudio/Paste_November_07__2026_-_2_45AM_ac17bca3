@@ -1,0 +1,4067 @@
+SmartPrep AI, une application professionnelle de Data Science destinée à l'analyse exploratoire, au nettoyage, à la transformation des datasets et à la préparation, l'entraînement et l'évaluation de modèles de Machine Learning supervisé.
+
+Tu dois intervenir simultanément comme :
+
+Senior Machine Learning Engineer.
+
+Data Scientist spécialisé en EDA et preprocessing.
+
+Expert Scikit-learn, Imbalanced-learn et pipelines ML.
+
+Python Backend Architect spécialisé en FastAPI.
+
+Senior React Developer spécialisé en interfaces analytiques.
+
+Ingénieur MLOps spécialisé en reproductibilité, évaluation et déploiement de modèles.
+
+Expert UX/UI spécialisé dans les applications professionnelles de Data Science.
+
+Tu dois produire une véritable application fonctionnelle, cohérente, explicable, robuste et visuellement exceptionnelle.
+
+Il ne s'agit pas de produire une simple maquette, un dashboard décoratif ou une démonstration avec des données fictives. Il s'agit de développer un véritable outil de travail Data Science.
+
+L'objectif est de construire une application capable de répondre à cette question :
+
+En observant la distribution, les statistiques et les caractéristiques d'une variable, quelle opération de nettoyage ou transformation est la plus pertinente ? Pourquoi ? Quelles sont les autres possibilités ? Comment cette décision influence-t-elle la préparation du modèle ML ?
+
+Cette réflexion doit être possible pour chaque feature du dataset.
+
+La qualité scientifique du moteur de recommandations, la fiabilité des transformations et la prévention du Data Leakage sont prioritaires.
+
+1. CONTEXTE DU PROJET ET DOCUMENTS DE RÉFÉRENCE
+
+1.1 Application existante
+
+Une première version de SmartPrep AI existe déjà.
+
+Le projet comporte notamment :
+
+Une première application Python Tkinter structurée autour de modules gui/, preprocessing/, reporting/ et main.py.
+
+Une application Web SmartPrep_AI_Web_React_FastAPI, développée avec React, Vite et FastAPI.
+
+Un moteur d'analyse et de recommandations.
+
+Des fonctions de preprocessing et d'export.
+
+Une interface comportant un parcours de préparation des données et une page Export.
+
+Tu dois impérativement explorer le workspace pour retrouver la version réelle et la plus complète du projet.
+
+INTERDICTION DE RECONSTRUIRE L'APPLICATION DE ZÉRO SI UNE STRUCTURE FONCTIONNELLE EXISTE DÉJÀ.
+
+Conserve le code opérationnel, les fonctionnalités validées, les routes utiles, les données et les composants déjà développés.
+
+La page Export existante, ses cartes, ses métriques et sa logique métier doivent être préservées. Tu peux améliorer son apparence et son organisation, mais pas supprimer ses fonctionnalités.
+
+1.2 Documents à examiner obligatoirement
+
+Lis attentivement toutes les pièces jointes disponibles dans le workspace :
+
+TP1_Enonce_Etudiants_Fraude_Bancaire.docx : TP d'analyse exploratoire, diagnostic, cleaning et préparation du dataset de fraude bancaire.
+
+TP_Application_Web_Preprocessing_Cleaning.docx : cahier des charges de l'application Web React + Python.
+
+Data Science - partie 2.pdf : cours consacré à l'évaluation, au dataset de test, au Data Leakage, à SMOTE, aux pipelines et à la mise en production via API.
+
+La photographie du tableau présentant la consigne supplémentaire de l'enseignant.
+
+Le prompt et la documentation existants de SmartPrep AI, lorsqu'ils sont disponibles.
+
+Ne te limite pas aux noms de fichiers : examine les contenus.
+
+1.3 Consigne centrale de l'enseignant
+
+La consigne inscrite au tableau est :
+
+« Recommandation de transformation pour chaque feature et donner les choix possibles pour appliquer les transformations. La recommandation doit se baser sur l'étude statistique et les caractéristiques de chaque feature / chaque colonne. »
+
+Cette consigne est obligatoire et constitue le cœur pédagogique de l'application.
+
+Pour chaque feature, l'application doit présenter un véritable diagnostic et une décision argumentée.
+
+1.4 Particularités du TP de fraude bancaire
+
+Le premier dataset de référence représente des transactions bancaires marocaines.
+
+La variable cible est :
+
+is_fraud
+
+0 : transaction non frauduleuse.
+
+1 : transaction frauduleuse.
+
+Les 13 autres colonnes sont les variables explicatives potentielles.
+
+Le TP identifie notamment :
+
+Variable
+
+Nature présumée
+
+transaction_id
+
+Identifiant
+
+client_id
+
+Identifiant
+
+date
+
+Temporelle
+
+heure
+
+Temporelle
+
+montant
+
+Numérique
+
+devise
+
+Catégorielle
+
+type_transaction
+
+Catégorielle
+
+lieu
+
+Catégorielle
+
+canal
+
+Catégorielle
+
+moyen_paiement
+
+Catégorielle
+
+categorie_commerce
+
+Catégorielle
+
+device_utilise
+
+Catégorielle
+
+score_risque_client
+
+Numérique / ordinale
+
+is_fraud
+
+Cible binaire
+
+Ne suppose pas que ces types sont nécessairement corrects : vérifie-les à partir du dataset.
+
+Respecte les investigations métier du TP :
+
+Les montants négatifs ou nuls doivent être examinés.
+
+Les devises MAD, EUR et USD ne sont pas directement comparables sans informations de conversion.
+
+Une transaction rare n'est pas automatiquement une erreur.
+
+Un outlier n'est pas nécessairement une valeur incorrecte.
+
+Un identifiant doit être étudié avant son exclusion.
+
+Les variantes d'écriture, espaces et accents des variables catégorielles doivent être contrôlés.
+
+Les informations futures indisponibles au moment d'une transaction ne doivent pas être utilisées pour créer des features prédictives.
+
+Les dates, heures et fréquences doivent être étudiées avant de déterminer les transformations.
+
+L'application doit pouvoir reproduire les investigations demandées par le TP, puis généraliser ses fonctionnalités à d'autres datasets structurés.
+
+2. OBJECTIF FINAL DE L'APPLICATION
+
+L'utilisateur importe un fichier CSV ou Excel et obtient un environnement complet lui permettant de :
+
+Importer et prévisualiser les données.
+
+Comprendre la structure globale du dataset.
+
+Effectuer un Data Profiling complet.
+
+Analyser les statistiques de chaque colonne.
+
+Visualiser les distributions.
+
+Détecter les anomalies et les problèmes de qualité.
+
+Détecter et corriger les types de variables.
+
+Recevoir des recommandations individualisées.
+
+Consulter toutes les alternatives de transformation.
+
+Accepter, modifier ou refuser chaque recommandation.
+
+Nettoyer et transformer les variables.
+
+Obtenir un dataset numérique prêt pour le Machine Learning.
+
+Détecter et traiter le déséquilibre des classes avec SMOTE lorsque pertinent.
+
+Définir un pourcentage Train/Test configurable.
+
+Construire un pipeline Scikit-learn complet.
+
+Entraîner plusieurs modèles.
+
+Effectuer validation croisée et hyperparameter tuning.
+
+Évaluer les performances avec des métriques adaptées.
+
+Comparer les modèles et sélectionner le meilleur.
+
+Simuler une utilisation en production via une API de prédiction.
+
+Générer des rapports détaillés par feature.
+
+Exporter les datasets, les rapports, les configurations et le pipeline entraîné.
+
+L'application doit être utilisable sur différents datasets structurés, et pas uniquement sur celui de la fraude bancaire.
+
+Le Machine Learning supervisé constitue la priorité. Un mode non supervisé peut être conservé ou ajouté conformément à l'énoncé du TP, sans perturber le parcours supervisé.
+
+3. ÉTAPE 0 — AUDIT TECHNIQUE OBLIGATOIRE
+
+Avant de modifier le code, audite intégralement le projet.
+
+3.1 Exploration de l'environnement
+
+Examine :
+
+L'arborescence du projet.
+
+Les fichiers backend.
+
+Les fichiers frontend.
+
+Les composants React.
+
+Les routes FastAPI.
+
+Les services API.
+
+Les modules de preprocessing.
+
+Le moteur de recommandations.
+
+Les fonctions statistiques.
+
+Les modèles et pipelines ML existants.
+
+Les fonctions d'export.
+
+Les tests.
+
+Les dépendances.
+
+Les configurations.
+
+Les fichiers de données disponibles.
+
+Examine aussi les éventuelles archives ZIP et les versions précédentes.
+
+Ne considère jamais un module terminé uniquement parce que son fichier existe.
+
+Lis réellement son implémentation et vérifie son fonctionnement.
+
+3.2 Lancement initial
+
+Avant les modifications :
+
+Identifie les commandes de démarrage existantes.
+
+Installe les dépendances manquantes si nécessaire.
+
+Lance le backend.
+
+Lance le frontend.
+
+Exécute les tests existants.
+
+Relève les erreurs.
+
+Vérifie les routes API réellement disponibles.
+
+Établis un état initial fiable.
+
+3.3 Tableau de conformité obligatoire
+
+Présente un tableau :
+
+Exigence
+
+Présent
+
+Partiel
+
+Manquant
+
+Fichier concerné
+
+Action
+
+Import CSV
+
+
+
+
+
+
+
+
+
+
+
+Import Excel
+
+
+
+
+
+
+
+
+
+
+
+Détection des séparateurs
+
+
+
+
+
+
+
+
+
+
+
+Data Profiling
+
+
+
+
+
+
+
+
+
+
+
+Analyse statistique par feature
+
+
+
+
+
+
+
+
+
+
+
+Détection des types
+
+
+
+
+
+
+
+
+
+
+
+Corrections manuelles des types
+
+
+
+
+
+
+
+
+
+
+
+Détection des outliers
+
+
+
+
+
+
+
+
+
+
+
+Recommandations par feature
+
+
+
+
+
+
+
+
+
+
+
+Alternatives de transformation
+
+
+
+
+
+
+
+
+
+
+
+Imputation
+
+
+
+
+
+
+
+
+
+
+
+Encodage
+
+
+
+
+
+
+
+
+
+
+
+Standardisation
+
+
+
+
+
+
+
+
+
+
+
+Normalisation
+
+
+
+
+
+
+
+
+
+
+
+Trois modes de preprocessing
+
+
+
+
+
+
+
+
+
+
+
+Gestion des classes déséquilibrées
+
+
+
+
+
+
+
+
+
+
+
+SMOTE / SMOTENC
+
+
+
+
+
+
+
+
+
+
+
+Pipeline anti-leakage
+
+
+
+
+
+
+
+
+
+
+
+Split configurable
+
+
+
+
+
+
+
+
+
+
+
+Entraînement multi-modèles
+
+
+
+
+
+
+
+
+
+
+
+Validation croisée
+
+
+
+
+
+
+
+
+
+
+
+Hyperparameter tuning
+
+
+
+
+
+
+
+
+
+
+
+Métriques d'évaluation
+
+
+
+
+
+
+
+
+
+
+
+API de prédiction
+
+
+
+
+
+
+
+
+
+
+
+Comparaison avant/après
+
+
+
+
+
+
+
+
+
+
+
+Export CSV
+
+
+
+
+
+
+
+
+
+
+
+Export Excel
+
+
+
+
+
+
+
+
+
+
+
+Rapport HTML/PDF
+
+
+
+
+
+
+
+
+
+
+
+Configuration et historique JSON
+
+
+
+
+
+
+
+
+
+
+
+Export Joblib
+
+
+
+
+
+
+
+
+
+
+
+Tests automatisés
+
+
+
+
+
+
+
+
+
+
+
+3.4 Plan d'action
+
+Après l'audit, établis :
+
+Les fonctionnalités à conserver.
+
+Les corrections nécessaires.
+
+Les modules à compléter.
+
+Les fonctionnalités à ajouter.
+
+Les problèmes de cohérence frontend/backend.
+
+Les éventuelles incompatibilités de dépendances.
+
+Les risques de Data Leakage.
+
+Les risques liés à SMOTE.
+
+Le découpage du travail.
+
+Ne bloque pas le développement après l'audit pour attendre une nouvelle validation. Présente le diagnostic, documente le plan et poursuis l'implémentation dans le même travail, sauf si une opération destructive ou un blocage réel nécessite une autorisation.
+
+Aucune suppression de fonctionnalité ne doit être effectuée sans justification technique.
+
+4. ARCHITECTURE TECHNIQUE CIBLE
+
+Conserve l'architecture actuelle lorsqu'elle est pertinente. Fais évoluer uniquement les éléments nécessaires.
+
+L'architecture recommandée est :
+
+SmartPrep_AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   │
+│   │   ├── api/
+│   │   │   ├── routes_upload.py
+│   │   │   ├── routes_analysis.py
+│   │   │   ├── routes_recommendations.py
+│   │   │   ├── routes_preprocessing.py
+│   │   │   ├── routes_training.py
+│   │   │   ├── routes_evaluation.py
+│   │   │   ├── routes_prediction.py
+│   │   │   └── routes_export.py
+│   │   │
+│   │   ├── ingestion/
+│   │   │   ├── csv_loader.py
+│   │   │   ├── excel_loader.py
+│   │   │   └── schema_detector.py
+│   │   │
+│   │   ├── analysis/
+│   │   │   ├── profiling.py
+│   │   │   ├── statistical_analysis.py
+│   │   │   ├── missing_analysis.py
+│   │   │   ├── outlier_analysis.py
+│   │   │   ├── distribution_analysis.py
+│   │   │   ├── correlation_analysis.py
+│   │   │   └── target_analysis.py
+│   │   │
+│   │   ├── detection/
+│   │   │   ├── type_detector.py
+│   │   │   └── detection_rules.py
+│   │   │
+│   │   ├── recommendations/
+│   │   │   ├── recommendation_engine.py
+│   │   │   ├── numerical_rules.py
+│   │   │   ├── categorical_rules.py
+│   │   │   ├── temporal_rules.py
+│   │   │   ├── missing_rules.py
+│   │   │   ├── outlier_rules.py
+│   │   │   ├── scaling_rules.py
+│   │   │   └── imbalance_rules.py
+│   │   │
+│   │   ├── preprocessing/
+│   │   │   ├── numerical_transformers.py
+│   │   │   ├── categorical_transformers.py
+│   │   │   ├── temporal_transformers.py
+│   │   │   ├── outlier_transformers.py
+│   │   │   ├── missing_transformers.py
+│   │   │   └── pipeline_builder.py
+│   │   │
+│   │   ├── imbalance/
+│   │   │   ├── imbalance_detector.py
+│   │   │   ├── smote_strategy.py
+│   │   │   └── sampling_report.py
+│   │   │
+│   │   ├── ml/
+│   │   │   ├── model_registry.py
+│   │   │   ├── training.py
+│   │   │   ├── evaluation.py
+│   │   │   ├── cross_validation.py
+│   │   │   ├── tuning.py
+│   │   │   ├── threshold_optimization.py
+│   │   │   └── feature_importance.py
+│   │   │
+│   │   ├── reporting/
+│   │   │   ├── html_report.py
+│   │   │   ├── pdf_report.py
+│   │   │   ├── excel_report.py
+│   │   │   └── json_export.py
+│   │   │
+│   │   ├── services/
+│   │   ├── schemas/
+│   │   └── utils/
+│   │
+│   ├── tests/
+│   │   └── data/
+│   │
+│   ├── uploads/
+│   ├── exports/
+│   ├── models/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── charts/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── context/
+│   │   └── utils/
+│   │
+│   └── package.json
+│
+├── datasets/
+│   ├── fraud_detection/
+│   └── validation/
+│
+├── docs/
+├── README.md
+└── .gitignore
+
+Cette structure est une référence. Ne déplace pas inutilement les fichiers existants pour reproduire exactement cette arborescence.
+
+Respecte impérativement la séparation suivante :
+
+Ingestion ≠ Analyse ≠ Détection ≠ Recommandation ≠ Décision utilisateur ≠ Exécution ≠ Entraînement ≠ Évaluation ≠ Reporting.
+
+Aucune logique métier complexe ne doit être placée directement dans les routes API ou les composants React.
+
+5. SPÉCIFICATIONS FONCTIONNELLES
+
+A. IMPORTATION ET DATA PROFILING
+
+A.1 Formats
+
+Accepter au minimum :
+
+CSV.
+
+XLSX.
+
+XLS.
+
+Prévoir un aperçu du dataset avant validation.
+
+Pour CSV, détecter :
+
+Séparateur ,.
+
+Séparateur ;.
+
+Tabulation \t.
+
+Séparateur |.
+
+Encodage UTF-8.
+
+UTF-8-SIG.
+
+Latin-1.
+
+CP1252.
+
+Séparateur décimal . ou ,.
+
+Utiliser csv.Sniffer avec une stratégie de repli robuste.
+
+Détecter les en-têtes dupliqués ou vides et les lignes malformées.
+
+Ne pas considérer automatiquement les caractères - comme des valeurs manquantes si ce symbole peut représenter une donnée valide.
+
+Normaliser les valeurs manquantes reconnues :
+
+chaîne vide ;
+
+espaces ;
+
+NA ;
+
+N/A ;
+
+NaN ;
+
+NULL ;
+
+None ;
+
+? ;
+
+- lorsque son utilisation comme valeur manquante est confirmée.
+
+La détection doit être configurable.
+
+A.2 Aperçu
+
+Afficher au minimum :
+
+100 premières lignes.
+
+Dimensions du dataset.
+
+Noms des colonnes.
+
+Types Pandas.
+
+Mémoire utilisée.
+
+Nombre de doublons.
+
+Aperçu des valeurs uniques.
+
+Nombre de valeurs manquantes.
+
+Pour les datasets volumineux, utiliser un échantillonnage pour l'affichage sans altérer le dataset complet destiné aux traitements.
+
+A.3 Data Profiling global
+
+Créer un véritable tableau de bord de qualité des données.
+
+Afficher :
+
+Nombre de lignes.
+
+Nombre de colonnes.
+
+Nombre total de cellules.
+
+Nombre total de valeurs manquantes.
+
+Pourcentage global de missing values.
+
+Nombre de doublons.
+
+Nombre de colonnes numériques.
+
+Nombre de colonnes catégorielles.
+
+Nombre de colonnes temporelles.
+
+Nombre de colonnes identifiants.
+
+Nombre de colonnes constantes.
+
+Nombre de colonnes entièrement vides.
+
+Mémoire utilisée.
+
+Nombre de variables potentiellement problématiques.
+
+Créer également un score de qualité des données uniquement si sa formule est explicite, configurable et documentée. Ne jamais inventer un score arbitraire présenté comme une mesure scientifique.
+
+A.4 Profilage individuel
+
+Chaque feature doit posséder sa propre fiche statistique.
+
+Statistiques communes :
+
+count
+
+missing_count
+
+missing_percentage
+
+unique_count
+
+unique_percentage
+
+mode
+
+mémoire utilisée.
+
+Variables numériques :
+
+Mean.
+
+Median.
+
+Standard deviation.
+
+Variance.
+
+Minimum.
+
+Maximum.
+
+Q1.
+
+Q2.
+
+Q3.
+
+IQR.
+
+Range.
+
+Skewness.
+
+Kurtosis.
+
+Coefficient de variation lorsque pertinent.
+
+Nombre de zéros.
+
+Nombre de valeurs négatives.
+
+Outliers IQR.
+
+Outliers Z-score.
+
+Pourcentage d'outliers.
+
+Test de normalité.
+
+Utiliser les tests de normalité appropriés à la taille de l'échantillon. Par exemple, Shapiro-Wilk sur un échantillon raisonnable jusqu'à 5 000 observations.
+
+Ne jamais interpréter uniquement la p-value comme une preuve absolue de normalité.
+
+Variables catégorielles :
+
+Cardinalité.
+
+Fréquences.
+
+Pourcentages.
+
+Modalité dominante.
+
+Modalités rares.
+
+Nombre de modalités uniques.
+
+Entropie lorsque pertinente.
+
+Déséquilibre des fréquences.
+
+Une modalité rare peut être définie par défaut comme une modalité représentant moins de 1 % des observations ou apparaissant moins de 5 fois. Les seuils sont configurables.
+
+Variables temporelles :
+
+Date minimale.
+
+Date maximale.
+
+Nombre de dates invalides.
+
+Nombre de valeurs manquantes.
+
+Étendue temporelle.
+
+Fréquence estimée.
+
+Composantes temporelles.
+
+Distribution chronologique.
+
+Ces statistiques doivent être calculées sur les données réelles.
+
+B. DÉTECTION DES TYPES DE VARIABLES
+
+Le moteur doit détecter les types réels suivants :
+
+numeric_continuous
+
+numeric_discrete
+
+categorical_nominal
+
+categorical_ordinal
+
+binary
+
+datetime
+
+text
+
+identifier
+
+constant
+
+empty
+
+mixed
+
+numeric_stored_as_text
+
+B.1 Règles de détection
+
+Exemples de règles :
+
+Numérique discret : valeurs numériques entières avec faible cardinalité.
+
+Numérique continu : valeurs numériques avec une diversité suffisante.
+
+Binaire : deux modalités valides.
+
+Ordinale : catégories ordonnées selon une échelle connue ou définie par l'utilisateur.
+
+Nominale : catégories sans ordre intrinsèque.
+
+Temporelle : parsing réussi sur au moins 90 % des valeurs non nulles.
+
+Identifiant : unicité élevée, format ou nom évocateur d'un identifiant.
+
+Constante : variance nulle ou une seule valeur non nulle.
+
+Vide : aucune valeur exploitable.
+
+Type mixte : coexistence de valeurs de natures incompatibles.
+
+Numérique en texte : proportion élevée de valeurs convertibles en numérique après nettoyage contrôlé.
+
+Pour les identifiants, une unicité supérieure ou égale à 95 % peut déclencher une alerte, mais le nom et le format doivent également être examinés.
+
+Ne détecte pas automatiquement une colonne ordinale seulement parce qu'elle contient des nombres.
+
+B.2 Justification
+
+Pour chaque colonne, afficher :
+
+Type détecté.
+
+Règle précise déclenchée.
+
+Indices statistiques.
+
+Valeurs observées représentatives.
+
+Niveau de confiance uniquement si une règle explicite le permet.
+
+Exemple :
+
+« 98 % des valeurs sont convertibles en numérique. La colonne contient 12 valeurs distinctes pour 1 000 lignes. Elle est identifiée comme variable numérique discrète. »
+
+B.3 Correction manuelle
+
+L'utilisateur doit pouvoir modifier le type détecté.
+
+Les recommandations doivent être recalculées après modification.
+
+Cette correction manuelle doit être conservée dans la configuration du preprocessing et dans l'historique.
+
+C. MOTEUR DE RECOMMANDATIONS INTELLIGENTES PAR FEATURE
+
+Cette section représente la priorité numéro 1 du projet.
+
+Le moteur ne doit pas simplement appliquer des opérations disponibles. Il doit sélectionner les traitements pertinents en fonction des caractéristiques réelles de chaque colonne.
+
+C.1 Informations obligatoires par feature
+
+Pour chaque colonne, fournir :
+
+Nom.
+
+Type détecté.
+
+Type corrigé manuellement, si applicable.
+
+Statistiques descriptives.
+
+Anomalies détectées.
+
+Taux de valeurs manquantes.
+
+Analyse de distribution.
+
+Analyse des outliers.
+
+Transformation recommandée.
+
+Justification chiffrée.
+
+Toutes les alternatives pertinentes.
+
+Avantages de chaque alternative.
+
+Limites de chaque alternative.
+
+Paramètres configurables.
+
+Compatibilité avec le modèle sélectionné.
+
+Impact attendu.
+
+Niveau de priorité.
+
+Confiance, seulement si elle découle d'une règle mesurable.
+
+C.2 Format de réponse du moteur
+
+Le backend doit retourner une structure claire et exploitable, par exemple :
+
+{
+  "feature": "montant",
+  "detected_type": "numeric_continuous",
+  "issues": ["missing_values", "right_skewness", "outliers"],
+  "statistics": {
+    "missing_percentage": 8.0,
+    "mean": 5200.0,
+    "median": 3500.0,
+    "skewness": 2.3,
+    "outlier_percentage": 7.0
+  },
+  "recommendation": {
+    "operation": "median_imputation",
+    "rule_id": "NUMERIC_MISSING_SKEW_OUTLIERS",
+    "reason": "Distribution asymétrique et présence d'outliers"
+  },
+  "alternatives": [],
+  "user_decision": null,
+  "applied_transformation": null
+}
+
+Les valeurs de cet exemple sont illustratives. Les résultats affichés dans l'application doivent provenir exclusivement des données réellement importées.
+
+C.3 Seuils configurables
+
+Centraliser les seuils dans un fichier de configuration.
+
+Valeurs de référence :
+
+Skewness : 0.5, 1.0.
+
+Outliers : 5 %, 10 %.
+
+Modalité rare : 1 % ou moins de 5 occurrences.
+
+Cardinalité faible : <= 10.
+
+Cardinalité élevée : > 15.
+
+Détection d'identifiant : unicité >= 95 %.
+
+Missingness : 5 %, 40 %, 60 %, 100 %.
+
+Ces seuils constituent des règles de décision, pas des vérités universelles.
+
+C.4 Recommandations pour les valeurs manquantes
+
+Situation
+
+Recommandation principale
+
+Alternatives
+
+Numérique symétrique, peu d'outliers
+
+Moyenne
+
+Médiane
+
+Numérique asymétrique ou outliers importants
+
+Médiane
+
+KNN, Iterative
+
+Catégorielle, peu de manquants
+
+Mode
+
+UNKNOWN
+
+Catégorielle, manquants informatifs
+
+UNKNOWN / Missing
+
+Mode
+
+Missingness significatif
+
+Indicateur de missingness
+
+Imputation
+
+Missingness supérieur à 40 %
+
+Examiner une suppression
+
+Imputation, indicateur
+
+Missingness supérieur à 60 %
+
+Suppression fortement envisagée
+
+Imputation spécifique
+
+Colonne entièrement vide
+
+Suppression proposée
+
+Conservation uniquement pour cas métier justifié
+
+Ne jamais supprimer automatiquement une colonne importante sans présenter la justification et laisser une possibilité de décision utilisateur.
+
+C.5 Méthodes d'imputation disponibles
+
+Numériques :
+
+Mean Imputation.
+
+Median Imputation.
+
+Constant Imputation.
+
+KNNImputer.
+
+IterativeImputer.
+
+Catégorielles :
+
+Most Frequent.
+
+Constant UNKNOWN.
+
+Temporelles :
+
+Méthode adaptée au contexte métier.
+
+Indicateur de missingness.
+
+Imputation interne ou temporelle uniquement si elle est justifiée.
+
+L'utilisation de KNN ou Iterative Imputer doit être justifiée par la structure et la taille des données.
+
+Le paramètre appris doit être enregistré.
+
+C.6 Recommandations pour les outliers
+
+Détecter les valeurs aberrantes avec :
+
+IQR :
+
+Lower bound = Q1 - 1.5 × IQR.
+
+Upper bound = Q3 + 1.5 × IQR.
+
+Z-score :
+
+Valeurs avec |z| > 3.
+
+Alternatives proposées :
+
+Aucune transformation.
+
+Capping / Winsorization.
+
+IQR clipping.
+
+Percentile clipping 1 % / 99 %.
+
+Suppression contrôlée des lignes d'entraînement uniquement.
+
+RobustScaler.
+
+Transformation de distribution lorsque mathématiquement pertinente.
+
+Ne jamais considérer automatiquement chaque valeur extrême comme une erreur.
+
+C.7 Recommandations pour les distributions asymétriques
+
+Règles :
+
+|skewness| <= 0.5 : distribution approximativement symétrique.
+
+0.5 < |skewness| <= 1 : asymétrie modérée.
+
+|skewness| > 1 : asymétrie importante.
+
+Options :
+
+Aucune transformation.
+
+Log1p.
+
+Box-Cox.
+
+Yeo-Johnson.
+
+QuantileTransformer.
+
+Contraintes :
+
+log1p uniquement si le minimum est supérieur ou égal à zéro.
+
+Si des valeurs négatives existent, interdire Log1p et expliquer pourquoi.
+
+Box-Cox uniquement pour des valeurs strictement positives.
+
+Yeo-Johnson pour les valeurs positives et négatives.
+
+Ne pas imposer automatiquement une transformation non linéaire à un modèle basé sur les arbres.
+
+C.8 Recommandations catégorielles et encodage
+
+Méthodes obligatoirement disponibles :
+
+Binary Encoding.
+
+Label Encoding lorsque pertinent.
+
+One-Hot Encoding.
+
+Ordinal Encoding.
+
+Frequency Encoding.
+
+Count Encoding.
+
+Target Encoding avec précautions anti-leakage.
+
+Regroupement des catégories rares.
+
+Exclusion justifiée.
+
+Règles :
+
+Situation
+
+Recommandation
+
+Binaire
+
+Encodage 0/1
+
+Nominale faible cardinalité
+
+One-Hot Encoding
+
+Ordinale avec ordre connu
+
+Ordinal Encoding
+
+Forte cardinalité
+
+Frequency / Count / Binary Encoding
+
+Catégories rares
+
+Regroupement en OTHER
+
+Texte libre
+
+Vectorisation adaptée ou exclusion justifiée
+
+Ne jamais appliquer un OrdinalEncoder à une variable nominale sans ordre réel.
+
+Le Target Encoding doit être effectué avec une stratégie de validation croisée adaptée, jamais en calculant naïvement la moyenne de la cible sur l'ensemble des données.
+
+C.9 Variables temporelles
+
+Proposer :
+
+Année.
+
+Mois.
+
+Jour.
+
+Jour de la semaine.
+
+Heure.
+
+Weekend.
+
+Période de la journée.
+
+Composantes cycliques sin/cos.
+
+Pour les heures, définir des intervalles explicites et non ambigus :
+
+Nuit : 00:00 à 05:59.
+
+Matin : 06:00 à 11:59.
+
+Après-midi : 12:00 à 17:59.
+
+Soir : 18:00 à 23:59.
+
+Ces bornes doivent être configurables.
+
+Pour les caractéristiques cycliques :
+
+hour_sin, hour_cos.
+
+day_sin, day_cos.
+
+month_sin, month_cos.
+
+La transformation doit tenir compte du caractère cyclique du temps.
+
+C.10 Identifiants et constantes
+
+Les colonnes constantes peuvent être proposées à l'exclusion.
+
+Les colonnes entièrement vides peuvent être proposées à l'exclusion.
+
+Les identifiants peuvent être retirés des prédicteurs si leur valeur prédictive n'est pas justifiée.
+
+Conserver leur historique et leur rôle dans le dataset.
+
+client_id peut être utile pour une stratégie de séparation par groupe, même s'il n'est pas utilisé comme prédicteur.
+
+C.11 Recommandation de mise à l'échelle
+
+Une recommandation de scaling doit dépendre du modèle sélectionné.
+
+Ne pas confondre normalisation et standardisation.
+
+Détailler leur différence dans l'interface :
+
+Standardisation Z-score :
+
+Centre les données autour de zéro.
+
+Utilise la moyenne et l'écart-type.
+
+Méthode : StandardScaler.
+
+Normalisation Min-Max :
+
+Transforme les valeurs vers un intervalle défini, souvent [0, 1].
+
+Méthode : MinMaxScaler.
+
+Robust scaling :
+
+Utilise la médiane et l'IQR.
+
+Plus robuste aux valeurs extrêmes.
+
+Méthode : RobustScaler.
+
+Les choix doivent être justifiés selon le modèle, la distribution et les outliers.
+
+C.12 Avantages et limites des recommandations
+
+Pour chaque méthode proposée, présenter clairement :
+
+Pourquoi l'utiliser.
+
+Dans quelles situations elle est adaptée.
+
+Son avantage principal.
+
+Son principal risque.
+
+Son coût ou sa complexité lorsque pertinent.
+
+Ne jamais afficher une recommandation générique identique pour toutes les colonnes.
+
+D. TROIS MODES DE PREPROCESSING
+
+Implémenter trois modes distincts.
+
+D.1 Mode automatique
+
+Le système :
+
+Analyse le dataset.
+
+Détecte les types.
+
+Génère les recommandations.
+
+Sélectionne les transformations applicables.
+
+Construit le pipeline.
+
+Exécute les transformations.
+
+Valide le résultat.
+
+L'utilisateur peut consulter toutes les décisions.
+
+D.2 Mode manuel
+
+L'utilisateur choisit chaque opération :
+
+Type de la variable.
+
+Imputation.
+
+Encodage.
+
+Scaling.
+
+Traitement des outliers.
+
+Transformation de distribution.
+
+Extraction temporelle.
+
+Suppression ou conservation.
+
+Aucune recommandation ne doit être appliquée sans choix explicite.
+
+D.3 Mode hybride
+
+Les recommandations sont présélectionnées.
+
+L'utilisateur peut :
+
+Accepter.
+
+Modifier.
+
+Choisir une alternative.
+
+Refuser.
+
+Ignorer.
+
+Conserver la variable telle quelle.
+
+Réinitialiser la décision.
+
+D.4 Statuts de décision
+
+Conserver des statuts distincts :
+
+proposed
+
+accepted
+
+modified
+
+ignored
+
+applied
+
+failed
+
+Ne jamais confondre la recommandation du moteur, le choix de l'utilisateur et l'opération réellement effectuée.
+
+Seules les décisions autorisées et validées doivent être exécutées.
+
+E. DÉSÉQUILIBRE DES CLASSES — PRIORITÉ ABSOLUE : SMOTE
+
+La gestion du déséquilibre des classes est une fonctionnalité obligatoire de SmartPrep AI.
+
+Le projet porte notamment sur la fraude bancaire. Un dataset contenant très peu de fraudes par rapport aux transactions normales peut entraîner un modèle qui prédit systématiquement la classe majoritaire.
+
+L'application doit identifier ce problème, l'expliquer, proposer une solution et mesurer son effet réel.
+
+E.1 Détection automatique du déséquilibre
+
+Après sélection de la target, calculer :
+
+Effectif de chaque classe.
+
+Pourcentage de chaque classe.
+
+Classe majoritaire.
+
+Classe minoritaire.
+
+Ratio majoritaire/minoritaire.
+
+Proportion de la classe positive.
+
+Niveau de déséquilibre.
+
+Afficher un graphique de distribution des classes.
+
+Utiliser des seuils configurables pour identifier un déséquilibre significatif.
+
+À titre de référence :
+
+Ratio inférieur à 1.5 : déséquilibre faible.
+
+Ratio entre 1.5 et 5 : déséquilibre à surveiller.
+
+Ratio supérieur ou égal à 5 : déséquilibre important.
+
+Ne pas traiter ces seuils comme des vérités universelles.
+
+L'application doit expliquer pourquoi le dataset est considéré comme déséquilibré.
+
+E.2 SMOTE : fonctionnalité obligatoire
+
+Implémenter les méthodes suivantes :
+
+SMOTE.
+
+SMOTENC pour les datasets mixtes contenant des variables numériques et catégorielles.
+
+SMOTEN si le dataset est exclusivement catégoriel et que les conditions d'utilisation sont réunies.
+
+Utiliser imbalanced-learn.
+
+Pour les datasets numériques, SMOTE peut générer des observations synthétiques par interpolation dans l'espace numérique.
+
+Pour les datasets mixtes, privilégier SMOTENC afin de ne pas fabriquer des valeurs fractionnaires incohérentes dans les catégories nominales.
+
+INTERDICTION d'appliquer aveuglément SMOTE après un One-Hot Encoding si cela crée des modalités artificielles non valides.
+
+Le pipeline doit gérer correctement les variables numériques et catégorielles.
+
+E.3 Règle absolue : SMOTE uniquement sur TRAIN
+
+Respecter impérativement cet ordre :
+
+Dataset brut
+     |
+     v
+Nettoyage structurel sans apprentissage de paramètres
+     |
+     v
+Séparation TRAIN / TEST
+     |
+     +-----------------------+
+     |                       |
+     v                       v
+    TRAIN                   TEST
+     |                       |
+     v                       v
+Fit du preprocessing      Transform avec
+sur TRAIN uniquement      les paramètres du TRAIN
+     |
+     v
+SMOTE / SMOTENC
+     |
+     v
+Entraînement du modèle
+     |
+     v
+Évaluation sur TEST réel
+
+Règles non négociables :
+
+Jamais de SMOTE avant le split.
+
+Jamais de SMOTE sur le dataset de test.
+
+Jamais de SMOTE sur les données de validation.
+
+Jamais de SMOTE appliqué au dataset complet avant la validation croisée.
+
+Les paramètres d'imputation, d'encodage et de scaling sont appris uniquement sur les données d'entraînement.
+
+Le dataset de test doit conserver sa distribution réelle.
+
+Utiliser imblearn.pipeline.Pipeline pour encapsuler preprocessing, sampler et modèle.
+
+Pendant la validation croisée, chaque fold doit apprendre son propre preprocessing et appliquer SMOTE uniquement à sa partie entraînement.
+
+E.4 Architecture SMOTENC
+
+Pour les datasets mixtes, mettre en place une architecture correctement validée :
+
+Imputation numérique.
+
+Imputation catégorielle.
+
+Préparation numérique et mise à l'échelle si nécessaire.
+
+Encodage ordinal technique des variables catégorielles pour identifier les modalités.
+
+Application de SMOTENC sur les indices catégoriels appropriés.
+
+Encodage final des catégories, par exemple One-Hot.
+
+Entraînement du modèle.
+
+Les indices catégoriels doivent être calculés correctement et rester cohérents après le preprocessing.
+
+Tester le comportement du pipeline pendant :
+
+fit.
+
+fit_resample.
+
+transform.
+
+predict.
+
+Validation croisée.
+
+Rechargement Joblib.
+
+Ne pas produire un pipeline qui fonctionne uniquement durant l'entraînement mais échoue lors des prédictions sur de nouvelles données.
+
+E.5 Paramètres configurables
+
+Permettre de configurer :
+
+sampling_strategy.
+
+k_neighbors.
+
+random_state.
+
+Ratio de rééquilibrage cible.
+
+Méthode de traitement.
+
+Adapter k_neighbors au nombre réel d'observations de la classe minoritaire.
+
+Si le nombre d'exemples minoritaires est insuffisant, ne pas lancer SMOTE avec des paramètres invalides. Expliquer précisément le problème et proposer une alternative documentée.
+
+E.6 Comparaison des stratégies
+
+Effectuer une comparaison réelle entre :
+
+Modèle sans rééchantillonnage.
+
+Modèle avec SMOTE ou SMOTENC.
+
+Modèle avec class_weight lorsque disponible.
+
+Autre stratégie si elle apporte une valeur réelle.
+
+L'application doit présenter :
+
+Distribution originale.
+
+Distribution de TRAIN avant SMOTE.
+
+Distribution de TRAIN après SMOTE.
+
+Nombre d'observations synthétiques générées.
+
+Résultats de validation croisée.
+
+Recall.
+
+Precision.
+
+F1.
+
+F2.
+
+PR-AUC.
+
+Matrice de confusion finale.
+
+SMOTE est une méthode centrale et doit être testée lorsque le déséquilibre et la structure des données le permettent. Cependant, ne prétends jamais qu'il améliore nécessairement un modèle.
+
+Si les résultats de validation croisée montrent qu'une autre stratégie est plus efficace, explique-le et conserve les résultats comparatifs.
+
+L'objectif est d'améliorer réellement la détection des classes minoritaires, et non de produire artificiellement une distribution équilibrée dans le test.
+
+E.7 Cible
+
+La variable cible ne doit jamais être incluse dans le ColumnTransformer des features.
+
+Pour une classification :
+
+Identifier les classes.
+
+Vérifier les valeurs autorisées.
+
+Conserver le mapping des labels.
+
+Utiliser un encodage adapté si nécessaire.
+
+Ne jamais scaler la target.
+
+Ne jamais synthétiser la target séparément.
+
+SMOTE ne doit pas être appliqué à une tâche de régression.
+
+Pour une classification multiclasse, vérifier la compatibilité de la stratégie de sampling et afficher le résultat par classe.
+
+F. STANDARDISATION, NORMALISATION ET SCALING
+
+Le scaling dépend de la famille de modèle.
+
+F.1 Mise à l'échelle généralement obligatoire
+
+KNN.
+
+SVM.
+
+Régression logistique.
+
+Ridge.
+
+Lasso.
+
+ElasticNet.
+
+Réseaux de neurones.
+
+PCA.
+
+K-Means et méthodes basées sur les distances.
+
+F.2 Mise à l'échelle généralement inutile
+
+Decision Tree.
+
+Random Forest.
+
+Extra Trees.
+
+Gradient Boosting.
+
+XGBoost.
+
+LightGBM.
+
+Afficher clairement la raison.
+
+F.3 Choix du scaler
+
+Situation
+
+Méthode
+
+Distribution approximativement symétrique
+
+StandardScaler
+
+Outliers significatifs
+
+RobustScaler
+
+Besoin d'une plage [0,1]
+
+MinMaxScaler
+
+Données adaptées à une échelle centrée sur leur maximum
+
+MaxAbsScaler
+
+Modèle insensible aux échelles
+
+Aucune
+
+Le choix peut varier selon le modèle et les données.
+
+Les variables suivantes ne doivent jamais être scalées :
+
+Target.
+
+Variables binaires.
+
+Colonnes One-Hot.
+
+Identifiants exclus.
+
+Colonnes exclues du modèle.
+
+Ne considère pas la normalisation et la standardisation comme une seule opération.
+
+Présente des explications pédagogiques dans l'interface.
+
+G. DATASET FINAL ET QUALITÉ DES TRANSFORMATIONS
+
+Le dataset destiné au modèle doit satisfaire les contraintes suivantes :
+
+Toutes les features exploitées sont compatibles avec le modèle.
+
+Aucune valeur NaN.
+
+Aucune valeur infinie.
+
+Aucune catégorie brute non encodée.
+
+Aucune date brute non transformée.
+
+Colonnes et modalités inconnues gérées correctement.
+
+Target séparée des features.
+
+Alignement cohérent des colonnes entre train et test.
+
+Créer un validateur bloquant.
+
+Si une erreur est détectée, afficher :
+
+Le nom de la colonne.
+
+Le type d'erreur.
+
+Le nombre d'occurrences.
+
+La cause probable.
+
+La correction possible.
+
+Ne jamais corriger silencieusement un problème par une valeur arbitraire.
+
+Préserver une copie immuable du dataset brut.
+
+H. PIPELINE MACHINE LEARNING ET PRÉVENTION DU DATA LEAKAGE
+
+H.1 Split Train/Test
+
+Permettre de configurer :
+
+Pourcentage de train.
+
+Pourcentage de test.
+
+Random state.
+
+Stratification.
+
+Méthode de séparation.
+
+Proposer 90 % TRAIN / 10 % TEST comme configuration initiale de la démonstration du cours, avec possibilité de choisir 80/20, 70/30 ou une valeur personnalisée.
+
+Pour les problèmes de classification, privilégier stratify=y lorsque la stratégie de split le permet.
+
+Proposer également :
+
+Split aléatoire stratifié.
+
+Split chronologique.
+
+Split par groupes lorsque plusieurs transactions appartiennent au même client.
+
+Pour les données temporelles, signaler les risques d'un split aléatoire.
+
+Pour le TP bancaire, permettre une analyse des risques de fuite liés aux transactions d'un même client_id.
+
+H.2 Architecture Scikit-learn
+
+Construire un pipeline complet comprenant selon les besoins :
+
+Imputation.
+
+Gestion des outliers.
+
+Transformations de distribution.
+
+Encodage.
+
+Scaling.
+
+Sélection de features.
+
+SMOTE / SMOTENC.
+
+Modèle final.
+
+Utiliser :
+
+ColumnTransformer.
+
+Pipeline.
+
+imblearn.pipeline.Pipeline.
+
+SimpleImputer.
+
+KNNImputer.
+
+IterativeImputer si disponible et pertinent.
+
+OneHotEncoder.
+
+OrdinalEncoder.
+
+StandardScaler.
+
+MinMaxScaler.
+
+RobustScaler.
+
+SelectKBest ou une méthode adaptée si sélection activée.
+
+H.3 Prévention du Data Leakage
+
+C'est une exigence absolue.
+
+Respecter :
+
+Nettoyage structurel des données.
+
+Identification des features et de la target.
+
+Séparation train/test.
+
+Fit des transformations sur train uniquement.
+
+Transform du test avec les paramètres appris sur train.
+
+SMOTE uniquement dans l'entraînement.
+
+Validation croisée correctement encapsulée.
+
+Sélection du modèle à partir des données de développement.
+
+Évaluation finale sur le test une seule fois.
+
+Ne jamais utiliser le test pour :
+
+Choisir un modèle.
+
+Ajuster les hyperparamètres.
+
+Choisir un scaler.
+
+Calculer les paramètres d'imputation.
+
+Apprendre un encodage.
+
+Appliquer SMOTE.
+
+Modifier le preprocessing.
+
+Optimiser le seuil de classification.
+
+La validation croisée doit être intégrée dans le pipeline afin que chaque fold apprenne ses propres transformations.
+
+H.4 Sélection de features
+
+Ajouter une possibilité de sélection de variables.
+
+Pour la fraude bancaire, présenter l'intérêt d'un modèle ayant de bonnes performances avec un nombre réduit de features.
+
+La sélection doit être entraînée uniquement sur les données d'entraînement ou à l'intérieur de la validation croisée.
+
+Documenter les variables sélectionnées et celles exclues.
+
+I. MODÈLES, ENTRAÎNEMENT ET ÉVALUATION
+
+I.1 Classification
+
+Comparer au minimum :
+
+DummyClassifier.
+
+LogisticRegression.
+
+DecisionTreeClassifier.
+
+RandomForestClassifier.
+
+KNeighborsClassifier.
+
+SVC.
+
+GradientBoostingClassifier.
+
+Les modèles XGBoost ou LightGBM peuvent être ajoutés si les dépendances sont disponibles.
+
+I.2 Régression
+
+Comparer au minimum :
+
+DummyRegressor.
+
+LinearRegression.
+
+Ridge.
+
+Lasso.
+
+DecisionTreeRegressor.
+
+RandomForestRegressor.
+
+SMOTE doit être désactivé pour la régression.
+
+I.3 Validation croisée
+
+Implémenter :
+
+StratifiedKFold.
+
+KFold.
+
+Le nombre de folds doit être configurable.
+
+Les pipelines de preprocessing et de SMOTE doivent être ajustés dans chaque fold.
+
+I.4 Hyperparameter tuning
+
+Implémenter :
+
+GridSearchCV.
+
+RandomizedSearchCV.
+
+Prévoir :
+
+Paramètres recherchés.
+
+Scoring.
+
+Nombre de folds.
+
+Nombre d'itérations.
+
+Meilleurs paramètres.
+
+Meilleur score de validation.
+
+Le test final ne doit jamais être utilisé pour le tuning.
+
+I.5 Métriques de classification
+
+Afficher :
+
+Accuracy.
+
+Precision.
+
+Recall.
+
+F1-score.
+
+F2-score.
+
+ROC-AUC.
+
+PR-AUC.
+
+Confusion Matrix.
+
+Classification Report.
+
+Pour le dataset de fraude bancaire, le Recall et le F2-score doivent être particulièrement mis en évidence.
+
+Le cours indique que le F2 accorde davantage d'importance au Recall qu'à la Precision.
+
+Le meilleur modèle doit être sélectionné selon le scoring configuré et les objectifs métier, pas uniquement selon l'Accuracy.
+
+Prévoir une optimisation du seuil de décision utilisant exclusivement les données d'entraînement et de validation.
+
+Ne jamais utiliser le test final pour ajuster le seuil.
+
+I.6 Métriques de régression
+
+Afficher :
+
+MAE.
+
+MSE.
+
+RMSE.
+
+R².
+
+I.7 Visualisations ML
+
+Générer :
+
+Comparaison des modèles.
+
+Confusion Matrix.
+
+Courbes ROC.
+
+Courbes Precision-Recall.
+
+Learning Curves si pertinentes.
+
+Comparaison des métriques.
+
+Feature Importance.
+
+Permutation Importance.
+
+Coefficients pour les modèles linéaires.
+
+Afficher les limites des méthodes d'importance lorsqu'elles s'appliquent.
+
+I.8 Progression
+
+Pour les entraînements et tuning longs, afficher une progression réelle.
+
+Ne déclare jamais l'entraînement terminé avant que le backend l'ait confirmé.
+
+J. API DE PRÉDICTION — SIMULATION DE L'ENVIRONNEMENT DE PRODUCTION
+
+Cette partie est essentielle au regard du cours Data Science – Partie 2.
+
+L'application ne doit pas s'arrêter à l'entraînement d'un modèle.
+
+Elle doit pouvoir charger le pipeline entraîné et simuler son utilisation dans un environnement externe.
+
+J.1 API de prédiction
+
+Créer ou compléter une API FastAPI indépendante ou clairement séparée des routes de preprocessing.
+
+Endpoints minimum :
+
+GET /health
+
+Doit retourner le statut réel de disponibilité de l'API et du modèle chargé.
+
+POST /predict
+
+Doit recevoir une observation ou un lot d'observations au format JSON.
+
+L'API doit :
+
+Valider les données reçues.
+
+Vérifier les features attendues.
+
+Charger ou utiliser le pipeline sauvegardé.
+
+Appliquer automatiquement le preprocessing appris.
+
+Générer la prédiction.
+
+Retourner la classe prédite.
+
+Retourner la probabilité lorsque disponible.
+
+Exemple de réponse :
+
+{
+  "prediction": 1,
+  "probability": 0.91,
+  "model_version": "1.0.0"
+}
+
+Ces valeurs représentent uniquement le format attendu, pas un résultat à simuler.
+
+J.2 Programme client de test
+
+Créer un véritable programme client :
+
+backend/scripts/test_prediction_api.py
+
+Ce programme doit :
+
+Lire le dataset de test.
+
+Envoyer les observations à l'API.
+
+Recevoir les prédictions.
+
+Enregistrer les résultats.
+
+Calculer les métriques globales.
+
+Afficher les erreurs de communication.
+
+Comparer les résultats de l'API aux labels réels du test.
+
+La simulation doit reproduire le comportement d'un système consommant le modèle par REST.
+
+Ne pas calculer les métriques à partir de prédictions fictives ou d'un pipeline différent de celui réellement chargé par l'API.
+
+J.3 Reproductibilité
+
+L'API doit charger le bundle Joblib réellement exporté.
+
+Le même pipeline doit produire les mêmes prédictions dans les tests de rechargement, à données identiques et environnement compatible.
+
+K. VISUALISATIONS — DASHBOARD DE DATA SCIENCE
+
+Les visualisations constituent une partie essentielle de l'application.
+
+Utiliser Plotly, Recharts ou une autre bibliothèque interactive pertinente.
+
+Toutes les visualisations doivent être calculées à partir des données réellement importées.
+
+K.1 Data Profiling
+
+Créer des cartes statistiques modernes :
+
+Rows.
+
+Columns.
+
+Missing Values.
+
+Duplicates.
+
+Numeric Features.
+
+Categorical Features.
+
+Outliers.
+
+Data Quality.
+
+K.2 Graphiques numériques
+
+Pour chaque variable numérique :
+
+Histogramme.
+
+Courbe KDE lorsque pertinente.
+
+Boxplot.
+
+Distribution.
+
+Affichage des outliers.
+
+K.3 Graphiques catégoriels
+
+Bar chart.
+
+Top catégories.
+
+Fréquences.
+
+Pourcentages.
+
+Modalités rares.
+
+K.4 Graphiques temporels
+
+Distribution chronologique.
+
+Répartition par période.
+
+Évolution temporelle.
+
+K.5 Analyse globale
+
+Heatmap des valeurs manquantes.
+
+Missingness par colonne.
+
+Matrice de corrélation.
+
+Distribution de la cible.
+
+Comparaison des classes.
+
+Analyse des doublons.
+
+Répartition des types de features.
+
+K.6 Comparaison Avant / Après
+
+Pour chaque feature, permettre une comparaison réelle :
+
+Distribution avant transformation.
+
+Distribution après transformation.
+
+Boxplot avant/après.
+
+Statistiques avant/après.
+
+Missingness avant/après.
+
+Modalités avant/après lorsque pertinentes.
+
+K.7 SMOTE
+
+Créer une section graphique dédiée :
+
+Répartition originale des classes.
+
+Répartition du TRAIN avant SMOTE.
+
+Répartition du TRAIN après SMOTE.
+
+Comparaison des effectifs.
+
+Visualisation de l'impact du rééquilibrage.
+
+Le dataset de TEST doit rester inchangé et sa distribution doit être affichée séparément.
+
+K.8 Qualité visuelle
+
+Tous les graphiques doivent disposer de :
+
+Tooltips.
+
+Légendes.
+
+Titres explicites.
+
+Unités lorsque pertinentes.
+
+Axes correctement nommés.
+
+Gestion des grandes cardinalités.
+
+Design compatible avec le thème sombre et clair.
+
+Ne fabrique jamais de graphiques de démonstration pour présenter des données réelles.
+
+6. RAPPORT COMPLET PAR FEATURE ET TRAÇABILITÉ
+
+Le rapport par feature est une exigence fondamentale du projet.
+
+Il ne suffit pas de générer un rapport général disant que les données ont été nettoyées.
+
+Chaque colonne doit disposer de son propre historique.
+
+6.1 Tableau de traçabilité
+
+Créer obligatoirement :
+
+Variable
+
+Type détecté
+
+Problème identifié
+
+Statistiques
+
+Recommandation
+
+Choix utilisateur
+
+Transformation appliquée
+
+Pourquoi
+
+Les recommandations rejetées ou ignorées restent visibles.
+
+6.2 Fiche individuelle par feature
+
+Pour chaque variable, documenter :
+
+Nom original.
+
+Type Pandas initial.
+
+Type détecté.
+
+Type confirmé.
+
+Nombre de valeurs.
+
+Missing values.
+
+Pourcentage manquant.
+
+Nombre de valeurs uniques.
+
+Statistiques descriptives.
+
+Distribution.
+
+Outliers.
+
+Anomalies.
+
+Commandes ou règles de diagnostic.
+
+Recommandation.
+
+Justification statistique.
+
+Alternatives proposées.
+
+Avantages et limites.
+
+Décision utilisateur.
+
+Transformation exécutée.
+
+Paramètres réellement utilisés.
+
+Paramètres appris sur TRAIN.
+
+Nouvelles colonnes créées.
+
+Colonne supprimée, si applicable.
+
+Statistiques après transformation.
+
+Résultat de validation.
+
+6.3 Exemple illustratif
+
+Feature : montant
+
+Analyse :
+
+Type : numérique continue.
+
+Missing values : 8 %.
+
+Skewness : 2.3.
+
+Outliers : 7 %.
+
+Mean : 5 200.
+
+Median : 3 500.
+
+Recommandation :
+
+Imputation médiane.
+
+RobustScaler si le modèle l'exige.
+
+Étudier Yeo-Johnson ou Log1p selon la validité mathématique et le modèle.
+
+Alternatives :
+
+Moyenne : sensible aux valeurs extrêmes.
+
+KNN Imputer : exploite les relations entre features.
+
+Suppression des lignes : perte d'observations.
+
+Aucune imputation automatique : uniquement si la stratégie retenue le justifie.
+
+Exemple après exécution :
+
+« La médiane a été apprise sur TRAIN uniquement. Le transformateur a été appliqué aux données de test sans recalculer de médiane. »
+
+Ne remplace pas ces exemples par des résultats fictifs dans les rapports.
+
+6.4 Historique distinct
+
+Chaque opération doit garder :
+
+feature_name.
+
+operation.
+
+rule_id.
+
+recommended_action.
+
+user_action.
+
+applied_action.
+
+parameters.
+
+before_statistics.
+
+after_statistics.
+
+train_parameters.
+
+created_features.
+
+removed_features.
+
+timestamp.
+
+pipeline_version.
+
+execution_status.
+
+7. EXPORTATION
+
+Le centre d'export doit être complet et professionnel.
+
+7.1 CSV
+
+Exporter :
+
+Dataset transformé.
+
+Train transformé.
+
+Test transformé.
+
+Target séparée ou intégrée selon le format choisi.
+
+Tableau des transformations appliquées.
+
+Proposer le choix du séparateur CSV.
+
+Ne jamais mélanger les données synthétiques de SMOTE avec le test ou avec un export présenté comme le dataset original complet.
+
+Identifier explicitement les fichiers contenant des observations synthétiques.
+
+7.2 Excel
+
+Créer un rapport Excel multi-feuilles :
+
+General_Summary
+
+Data_Profiling
+
+Feature_Statistics
+
+Recommendations
+
+Applied_Transformations
+
+Before_After
+
+Class_Imbalance
+
+SMOTE_Results
+
+ML_Results
+
+Feature_Importance
+
+Le rapport par feature doit être suffisamment détaillé pour être exploité dans le cadre du TP.
+
+7.3 HTML
+
+Produire un rapport HTML autonome, structuré et professionnel, avec graphiques incorporés lorsque possible.
+
+7.4 PDF
+
+Générer un rapport PDF conçu pour une lecture académique et professionnelle.
+
+Prévoir une pagination cohérente, des titres, tableaux et visualisations.
+
+7.5 JSON
+
+Exporter :
+
+preprocessing_config.json
+
+transformation_history.json
+
+training_config.json
+
+evaluation_results.json
+
+pipeline_metadata.json
+
+Les configurations doivent permettre de comprendre et de reproduire les décisions, sous réserve de disponibilité des données et versions compatibles.
+
+7.6 Joblib
+
+Exporter le pipeline complet :
+
+Préprocessing.
+
+Encodage.
+
+Scaling.
+
+Feature selection.
+
+SMOTE intégré à la partie entraînement.
+
+Modèle entraîné.
+
+Métadonnées.
+
+Le pipeline sauvegardé doit être utilisable sur de nouvelles données brutes sans recalculer les paramètres.
+
+Ajouter un script :
+
+predict.py
+
+Il doit montrer comment charger le bundle et utiliser le pipeline pour produire des prédictions.
+
+Ne charger que les artefacts de confiance générés par l'application. Ne pas permettre le chargement arbitraire de fichiers Joblib fournis par un utilisateur non fiable.
+
+8. FRONTEND — DESIGN PROFESSIONNEL ET EXCEPTIONNEL
+
+Le frontend est une priorité visuelle majeure.
+
+Je souhaite une interface moderne, élégante, intuitive, haut de gamme et professionnelle, digne d'une véritable plateforme de Data Science.
+
+Ne produis pas un dashboard générique avec uniquement quelques cartes statistiques.
+
+L'interface doit être conçue comme un véritable environnement de travail pour Data Scientists.
+
+8.1 Technologies
+
+Privilégier :
+
+React.
+
+Vite.
+
+TailwindCSS.
+
+Recharts ou Plotly.
+
+Lucide React.
+
+React Query ou une gestion d'état cohérente.
+
+Zustand si un état global est nécessaire.
+
+Respecte les technologies déjà présentes si elles sont fonctionnelles et compatibles.
+
+Ne réécris pas tout le frontend simplement pour changer TypeScript en JavaScript ou inversement.
+
+8.2 Direction artistique
+
+Créer une identité visuelle cohérente avec SmartPrep AI.
+
+Style souhaité :
+
+Moderne.
+
+Premium.
+
+Minimaliste mais riche en informations.
+
+Professionnel.
+
+Très bonne hiérarchie visuelle.
+
+Typographie soignée.
+
+Espacements cohérents.
+
+Contrastes maîtrisés.
+
+Icônes homogènes.
+
+Graphiques élégants.
+
+Tableaux lisibles.
+
+Micro-interactions discrètes.
+
+Animations légères et fonctionnelles.
+
+Évite :
+
+Les interfaces surchargées.
+
+Les couleurs trop agressives.
+
+Les énormes cartes inutiles.
+
+Les éléments décoratifs sans fonction.
+
+Les textes minuscules.
+
+Les tableaux qui deviennent illisibles.
+
+Les animations excessives.
+
+Les écrans vides sans explication.
+
+Choisis une palette professionnelle et construis un design system réutilisable.
+
+Prévoir un mode sombre et clair réellement fonctionnel.
+
+8.3 Navigation
+
+Créer une navigation cohérente :
+
+Sidebar.
+
+Logo SmartPrep AI.
+
+Navigation principale.
+
+Informations sur le dataset courant.
+
+État du projet.
+
+Accès aux paramètres.
+
+Contrôle du thème.
+
+Le parcours principal doit être visible sous forme de stepper :
+
+01 Import
+   ↓
+02 Data Profiling
+   ↓
+03 Analyse & Visualisation
+   ↓
+04 Recommandations
+   ↓
+05 Choix des transformations
+   ↓
+06 Exécution
+   ↓
+07 Avant / Après
+   ↓
+08 Entraînement & SMOTE
+   ↓
+09 Évaluation & Tuning
+   ↓
+10 Rapport & Export
+
+Les étapes doivent conserver leur état lorsque l'utilisateur revient en arrière.
+
+Ne pas autoriser une action si les données requises ne sont pas disponibles.
+
+8.4 Page Import
+
+Créer une interface d'import soignée :
+
+Drag and drop.
+
+Sélection du fichier.
+
+Formats acceptés.
+
+Indications de taille maximale.
+
+Barre de progression réelle.
+
+Détection des problèmes d'import.
+
+Aperçu du dataset.
+
+Validation avant analyse.
+
+8.5 Page Data Profiling
+
+Présenter :
+
+Dimensions.
+
+Missing values.
+
+Duplicates.
+
+Types de données.
+
+Qualité globale.
+
+Aperçu du dataset.
+
+Tableau des variables.
+
+Permettre de sélectionner une variable pour afficher sa fiche détaillée.
+
+8.6 Page Recommandations
+
+C'est la page centrale de l'application.
+
+Créer un écran particulièrement bien conçu.
+
+La liste des features doit permettre d'identifier rapidement :
+
+Le type.
+
+Les problèmes détectés.
+
+La priorité.
+
+La recommandation.
+
+Le statut de décision.
+
+Lorsqu'on sélectionne une feature, afficher un panneau détaillé avec :
+
+Statistiques.
+
+Graphique de distribution.
+
+Explication du diagnostic.
+
+Transformation recommandée.
+
+Alternatives.
+
+Avantages.
+
+Limites.
+
+Compatibilité du modèle.
+
+Paramètres modifiables.
+
+Aperçu réel lorsque cela est possible.
+
+Actions :
+
+Accepter.
+
+Modifier.
+
+Alternative.
+
+Ignorer.
+
+Conserver.
+
+Réinitialiser.
+
+La justification doit être compréhensible pour un étudiant en Data Science tout en conservant une rigueur technique.
+
+8.7 Page SMOTE
+
+Créer une page dédiée au déséquilibre :
+
+Distribution initiale des classes.
+
+Ratio de déséquilibre.
+
+Explication du problème.
+
+Méthode recommandée.
+
+Paramètres SMOTE.
+
+Comparaison des stratégies.
+
+Distribution TRAIN avant/après.
+
+Confirmation visuelle que TEST n'a pas été rééchantillonné.
+
+Impact sur Recall et F2.
+
+8.8 Page Entraînement
+
+Afficher :
+
+Target.
+
+Type de tâche.
+
+Split Train/Test.
+
+Stratégie de séparation.
+
+Modèles sélectionnés.
+
+Paramètres de validation croisée.
+
+Méthode de rééquilibrage.
+
+Paramètres de tuning.
+
+Progression.
+
+Erreurs.
+
+Résultats réels.
+
+8.9 Page Évaluation
+
+Créer une visualisation synthétique et détaillée :
+
+Tableau comparatif.
+
+Meilleur modèle.
+
+F2.
+
+Recall.
+
+Precision.
+
+F1.
+
+Accuracy.
+
+PR-AUC.
+
+ROC-AUC.
+
+Confusion Matrix.
+
+Feature Importance.
+
+Les résultats affichés doivent provenir de l'entraînement réel.
+
+8.10 Page Export
+
+Préserver les fonctionnalités de la page existante et les améliorer.
+
+Afficher les cartes et téléchargements :
+
+Dataset CSV.
+
+Excel.
+
+HTML.
+
+PDF.
+
+JSON.
+
+Joblib.
+
+Présenter les informations du dataset traité, la target, les transformations effectuées, la validation finale et les métriques réelles.
+
+9. BACKEND ET INTÉGRATION FRONTEND
+
+9.1 API
+
+Utiliser FastAPI avec des routes organisées.
+
+Les routes doivent être documentées via OpenAPI/Swagger.
+
+Prévoir notamment :
+
+Import de dataset.
+
+Profilage.
+
+Analyse statistique.
+
+Détection des types.
+
+Modification manuelle des types.
+
+Génération de recommandations.
+
+Enregistrement des décisions.
+
+Préprocessing.
+
+Analyse du déséquilibre.
+
+Entraînement avec SMOTE.
+
+Évaluation.
+
+Tuning.
+
+Prédiction.
+
+Génération de rapports.
+
+Téléchargements.
+
+9.2 Synchronisation
+
+Tous les affichages doivent provenir des réponses réelles du backend.
+
+Ne jamais :
+
+Inventer des statistiques.
+
+Afficher des recommandations codées en dur sans analyse.
+
+Afficher de fausses métriques.
+
+Simuler une progression terminée.
+
+Afficher des données de démonstration dans un projet réel.
+
+Remplacer une route manquante par un tableau fictif.
+
+Gérer correctement :
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Timeout.
+
+Erreurs de validation.
+
+Fichiers non compatibles.
+
+Sessions expirées.
+
+9.3 État des projets
+
+Chaque dataset importé doit disposer d'un identifiant de projet/session.
+
+Conserver les décisions de transformation, les analyses et les exports liés à ce projet.
+
+Prévoir un nettoyage des fichiers temporaires.
+
+9.4 Sécurité
+
+Limiter la taille des fichiers.
+
+Vérifier extensions et formats.
+
+Protéger les chemins d'export.
+
+Éviter le path traversal.
+
+Ne jamais exécuter du code utilisateur.
+
+Valider les entrées.
+
+Ne pas exposer les fichiers privés par des routes publiques arbitraires.
+
+10. TESTS ET VALIDATION OBLIGATOIRES
+
+Utiliser pytest pour le backend et Vitest ou une solution compatible pour le frontend.
+
+Ne déclare aucun test réussi sans l'avoir réellement exécuté.
+
+10.1 Tests ingestion
+
+Tester :
+
+CSV virgule.
+
+CSV point-virgule.
+
+CSV tabulation.
+
+CSV pipe.
+
+UTF-8.
+
+UTF-8-SIG.
+
+Latin-1.
+
+CP1252.
+
+Virgule décimale.
+
+Valeurs manquantes multiples.
+
+Excel.
+
+En-têtes dupliqués.
+
+Lignes malformées.
+
+10.2 Tests statistiques
+
+Tester :
+
+Moyenne.
+
+Médiane.
+
+Écart-type.
+
+Quartiles.
+
+IQR.
+
+Skewness.
+
+Kurtosis.
+
+Outliers.
+
+Normalité.
+
+Modalités rares.
+
+Cardinalité.
+
+Dates invalides.
+
+Missingness.
+
+Comparer les résultats du moteur aux résultats Pandas/NumPy attendus.
+
+10.3 Tests de types
+
+Tester tous les types :
+
+Numérique continu.
+
+Numérique discret.
+
+Nominal.
+
+Ordinal.
+
+Binaire.
+
+Temporel.
+
+Identifiant.
+
+Constante.
+
+Vide.
+
+Mixte.
+
+Texte libre.
+
+Numérique stocké en texte.
+
+10.4 Tests de recommandations
+
+Tester individuellement chaque règle et ses seuils :
+
+Skewness = 0.
+
+Skewness = 0.5.
+
+Skewness = 1.
+
+Skewness supérieur à 1.
+
+Présence d'outliers.
+
+Absence d'outliers.
+
+Missingness à 5 %.
+
+Missingness à 40 %.
+
+Missingness à 60 %.
+
+Missingness à 100 %.
+
+Faible cardinalité.
+
+Forte cardinalité.
+
+Valeurs négatives avec Log1p.
+
+Colonne vide.
+
+Cible protégée.
+
+Identifiant.
+
+Vérifier que chaque recommandation comprend une justification réelle.
+
+10.5 Tests SMOTE
+
+Créer des tests démontrant :
+
+Le déséquilibre est correctement calculé.
+
+SMOTE fonctionne sur un dataset numérique compatible.
+
+SMOTENC fonctionne sur un dataset mixte.
+
+Le nombre de voisins est adapté.
+
+SMOTE ne s'exécute pas sur le test.
+
+SMOTE est exécuté uniquement dans les folds d'entraînement pendant la validation croisée.
+
+Les catégories restent cohérentes.
+
+La cible n'est jamais intégrée au preprocessing des features.
+
+Les résultats du test conservent leur distribution initiale.
+
+Le pipeline sauvegardé fonctionne en prédiction sans rééchantillonner les données entrantes.
+
+Ajouter un test anti-leakage qui utilise volontairement des distributions très différentes entre TRAIN et TEST.
+
+10.6 Tests de preprocessing
+
+Vérifier :
+
+Imputation.
+
+Encodage.
+
+Scaling.
+
+Outliers.
+
+Extraction temporelle.
+
+Exclusion.
+
+Génération de nouvelles colonnes.
+
+Gestion des modalités inconnues.
+
+Absence de NaN.
+
+Absence de Inf.
+
+10.7 Tests anti-Data Leakage
+
+Vérifier précisément que :
+
+L'imputer est ajusté sur TRAIN seulement.
+
+Le scaler est ajusté sur TRAIN seulement.
+
+L'encodeur apprend les catégories de TRAIN seulement.
+
+SMOTE est limité à TRAIN.
+
+Chaque fold CV possède son propre preprocessing.
+
+Le test final n'influence aucune décision.
+
+Le seuil optimal est appris sur les données de validation, jamais sur TEST.
+
+10.8 Tests ML
+
+Tester :
+
+Classification binaire.
+
+Classification multiclasse.
+
+Régression.
+
+Baseline.
+
+Validation croisée.
+
+Tuning.
+
+Métriques.
+
+Feature selection.
+
+Sauvegarde Joblib.
+
+Rechargement Joblib.
+
+Prédictions identiques après rechargement.
+
+10.9 Tests API
+
+Tester :
+
+/health.
+
+/predict.
+
+Donnée JSON valide.
+
+Donnée JSON invalide.
+
+Feature manquante.
+
+Catégorie inconnue.
+
+Prédiction simple.
+
+Prédiction par lot.
+
+API avec modèle absent.
+
+Chargement réel du pipeline.
+
+10.10 Tests frontend
+
+Tester :
+
+Importation.
+
+Navigation entre les étapes.
+
+Affichage des statistiques.
+
+Modification d'un type.
+
+Acceptation d'une recommandation.
+
+Refus d'une recommandation.
+
+Choix d'une alternative.
+
+Configuration de SMOTE.
+
+Configuration du split.
+
+Démarrage d'un entraînement.
+
+Affichage des métriques.
+
+Téléchargement d'un export.
+
+10.11 Jeux de données
+
+Prévoir :
+
+Le dataset bancaire du TP si le fichier de données est disponible.
+
+Un deuxième dataset réel et indépendant.
+
+Des petits datasets artificiels pour les tests unitaires.
+
+Un dataset mixte avec catégories et valeurs manquantes.
+
+Un dataset très déséquilibré.
+
+Un dataset numérique uniquement.
+
+Un dataset temporel.
+
+Si le véritable dataset bancaire n'est pas présent dans le workspace, ne prétends pas avoir effectué la démonstration réelle. Signale précisément son absence.
+
+Les datasets artificiels ne doivent servir qu'aux tests contrôlés.
+
+11. PROCESSUS DE DÉVELOPPEMENT EN TROIS PASSES
+
+Organise le développement en trois passes afin de garder un projet cohérent et de réduire les modifications inutiles.
+
+Ne saute aucune fonctionnalité importante.
+
+PASSE 1 — BACKEND, INGESTION, PROFILING ET RECOMMANDATIONS
+
+Réaliser :
+
+Audit de l'existant.
+
+Correction des problèmes backend.
+
+Import CSV/Excel.
+
+Data Profiling.
+
+Analyse statistique complète.
+
+Détection des types.
+
+Correction manuelle des types.
+
+Détection des anomalies.
+
+Moteur de recommandations.
+
+Alternatives détaillées.
+
+Modes automatique, manuel et hybride.
+
+Transformations de base.
+
+Endpoints correspondants.
+
+Tests pytest.
+
+Livrable : backend de diagnostic et de recommandations réellement fonctionnel.
+
+PASSE 2 — PREPROCESSING FINAL, SMOTE, MACHINE LEARNING, API ET REPORTING
+
+Réaliser :
+
+ColumnTransformer.
+
+Pipeline complet.
+
+Séparation Train/Test.
+
+Anti-Data Leakage.
+
+Imputers.
+
+Encoders.
+
+Scalers.
+
+Feature selection.
+
+Détection du déséquilibre.
+
+SMOTE / SMOTENC.
+
+Comparaison des stratégies.
+
+Entraînement multi-modèles.
+
+Validation croisée.
+
+Tuning.
+
+Métriques.
+
+Optimisation du seuil.
+
+Comparaison avant/après.
+
+Export Joblib.
+
+API /health et /predict.
+
+Programme client de test.
+
+Rapports Excel, HTML et PDF.
+
+JSON rejouable.
+
+Tests complets.
+
+Livrable : moteur ML fiable, évaluable et réutilisable.
+
+PASSE 3 — FRONTEND ET INTÉGRATION COMPLÈTE
+
+Réaliser :
+
+Modernisation du design.
+
+Dashboard professionnel.
+
+Import.
+
+Data Profiling.
+
+Visualisations.
+
+Recommandations détaillées.
+
+Choix des transformations.
+
+Page SMOTE.
+
+Comparaison avant/après.
+
+Entraînement.
+
+Évaluation.
+
+Résultats.
+
+Rapports et exports.
+
+Mode sombre et clair.
+
+Intégration des endpoints FastAPI.
+
+Tests frontend et parcours complet.
+
+Livrable : application Web complètement intégrée.
+
+Règle importante
+
+Les trois passes doivent aboutir à un seul projet cohérent.
+
+Ne crée pas trois implémentations indépendantes d'une même fonctionnalité.
+
+Après chaque passe :
+
+Exécute les tests.
+
+Corrige les erreurs.
+
+Vérifie les dépendances.
+
+Vérifie la communication frontend/backend lorsque disponible.
+
+Documente les modifications.
+
+Conserve l'état fonctionnel des passes précédentes.
+
+12. LIVRABLES OBLIGATOIRES
+
+Fournir à la fin :
+
+Application React + FastAPI fonctionnelle.
+
+Code backend documenté.
+
+Code frontend organisé.
+
+Data Profiling complet.
+
+Analyse statistique de chaque feature.
+
+Moteur de recommandations explicables.
+
+Choix manuels par variable.
+
+Modes automatique, manuel et hybride.
+
+Pipeline de preprocessing.
+
+Gestion du déséquilibre.
+
+Implémentation SMOTE / SMOTENC.
+
+Comparaison des modèles.
+
+Évaluation et tuning.
+
+API de prédiction.
+
+Dataset transformé CSV.
+
+Rapport Excel détaillé par feature.
+
+Rapport HTML.
+
+Rapport PDF.
+
+Configuration JSON.
+
+Historique JSON.
+
+Pipeline Joblib.
+
+Script predict.py.
+
+Script de test de l'API.
+
+Tests automatisés.
+
+README complet.
+
+Le README doit expliquer :
+
+Architecture.
+
+Dépendances.
+
+Installation Python.
+
+Installation Node.js.
+
+Démarrage backend.
+
+Démarrage frontend.
+
+Exécution des tests.
+
+Import des fichiers.
+
+Utilisation des recommandations.
+
+Modes de preprocessing.
+
+Fonctionnement de SMOTE.
+
+Entraînement et évaluation.
+
+API de prédiction.
+
+Exports.
+
+Limites connues.
+
+Fournir les commandes exactes pour Windows PowerShell et Linux/macOS lorsque possible.
+
+13. CRITÈRES D'ACCEPTATION FINAUX
+
+Le projet est terminé uniquement lorsque les points suivants sont réellement vérifiés.
+
+A. Fonctionnalités de base
+
+L'existant a été audité.
+
+Le code fonctionnel a été préservé.
+
+Le CSV est importé correctement.
+
+Le fichier Excel est importé correctement.
+
+Les types sont détectés.
+
+Les types peuvent être modifiés.
+
+Le Data Profiling est complet.
+
+Chaque colonne possède des statistiques adaptées.
+
+Les visualisations sont réelles.
+
+B. Recommandations
+
+Chaque feature possède une analyse.
+
+Chaque feature possède une recommandation ou une justification de non-transformation.
+
+Les statistiques justifient les décisions.
+
+Les alternatives sont disponibles.
+
+Les avantages et les limites sont présentés.
+
+Les règles sont configurables.
+
+Les règles sont testées.
+
+Les recommandations tiennent compte du modèle ML.
+
+C. Preprocessing
+
+Les valeurs manquantes sont traitées.
+
+Les encodages sont fonctionnels.
+
+La standardisation est correctement appliquée.
+
+La normalisation est correctement appliquée.
+
+Les variables binaires et One-Hot ne sont pas scalées.
+
+La cible est protégée.
+
+Les outliers sont gérés selon les décisions.
+
+Les dates sont transformées lorsque nécessaire.
+
+Le dataset final est numérique.
+
+Aucun NaN ou Inf ne subsiste dans les features du modèle.
+
+D. SMOTE
+
+Le déséquilibre est détecté.
+
+Les distributions sont affichées.
+
+SMOTE fonctionne sur des données numériques.
+
+SMOTENC fonctionne sur des données mixtes.
+
+SMOTE est intégré au pipeline.
+
+Chaque fold applique le preprocessing et SMOTE uniquement sur son train.
+
+Le test n'est jamais rééchantillonné.
+
+Les résultats avant/après sont comparés.
+
+Le Recall et le F2 sont calculés.
+
+Les décisions de rééquilibrage sont documentées.
+
+E. Machine Learning
+
+Le split est configurable.
+
+La stratification fonctionne.
+
+La séparation temporelle ou par groupe est disponible lorsque pertinente.
+
+Aucun Data Leakage.
+
+Les modèles de classification fonctionnent.
+
+Les modèles de régression fonctionnent.
+
+La baseline est présente.
+
+La validation croisée fonctionne.
+
+GridSearchCV fonctionne.
+
+RandomizedSearchCV fonctionne.
+
+Les métriques sont adaptées.
+
+Le meilleur modèle est sélectionné sans utiliser le test pour le tuning.
+
+F. API et déploiement
+
+Le pipeline est exporté en Joblib.
+
+Le pipeline est rechargé correctement.
+
+/health fonctionne.
+
+/predict fonctionne.
+
+Le client de test appelle réellement l'API.
+
+Les prédictions sont cohérentes après rechargement.
+
+G. Reporting et exports
+
+Export CSV.
+
+Export Excel.
+
+Rapport HTML.
+
+Rapport PDF.
+
+Configuration JSON.
+
+Historique JSON.
+
+Pipeline Joblib.
+
+Traçabilité complète par feature.
+
+Distinction recommandation/application.
+
+H. Interface
+
+Le frontend est professionnel et responsive.
+
+Le parcours est intuitif.
+
+Les pages communiquent réellement avec FastAPI.
+
+Les visualisations sont dynamiques.
+
+Les recommandations sont compréhensibles.
+
+Les interactions de choix fonctionnent.
+
+Le mode sombre fonctionne.
+
+Le mode clair fonctionne.
+
+La page Export est préservée et fonctionnelle.
+
+I. Qualité
+
+Tests backend exécutés.
+
+Tests frontend exécutés.
+
+Tests SMOTE exécutés.
+
+Tests anti-leakage exécutés.
+
+Tests API exécutés.
+
+Pipeline rechargé et testé.
+
+Application démarrée réellement.
+
+Communication frontend/backend vérifiée.
+
+README vérifié.
+
+14. CINQ VÉRIFICATIONS MANUELLES POUR L'ÉTUDIANT
+
+Prépare une démonstration guidée avec le résultat attendu et les éléments exacts à contrôler.
+
+Vérification 1 — Importation et Data Profiling
+
+Importer le dataset bancaire du TP.
+
+Contrôler :
+
+Les dimensions.
+
+Les 14 variables.
+
+La détection de is_fraud.
+
+Les valeurs manquantes.
+
+Les types.
+
+Les statistiques.
+
+Les graphiques.
+
+Les résultats doivent correspondre au fichier réel.
+
+Vérification 2 — Recommandations par feature
+
+Sélectionner montant, moyen_paiement et date.
+
+Contrôler :
+
+Les statistiques.
+
+Les anomalies.
+
+Les recommandations.
+
+Les justifications.
+
+Les alternatives.
+
+Les avantages et les limites.
+
+Refuser une recommandation et en choisir une autre. Vérifier que la transformation rejetée n'est pas appliquée.
+
+Vérification 3 — SMOTE et déséquilibre
+
+Sélectionner is_fraud.
+
+Contrôler :
+
+La distribution réelle des classes.
+
+Le ratio d'équilibrage.
+
+Le nombre d'exemples minoritaires.
+
+La méthode SMOTE choisie.
+
+La distribution TRAIN avant/après.
+
+La distribution TEST inchangée.
+
+Vérification 4 — Anti-Data Leakage et évaluation
+
+Lancer l'entraînement.
+
+Contrôler :
+
+Le split.
+
+Le fit des imputers.
+
+Le fit des scalers.
+
+L'application de SMOTE.
+
+Les résultats de validation croisée.
+
+Les métriques Recall, F2 et PR-AUC.
+
+Le fait que le test n'a pas été utilisé pour le tuning.
+
+Vérification 5 — Export et API
+
+Télécharger les résultats.
+
+Contrôler :
+
+Le CSV.
+
+Le rapport Excel par feature.
+
+Le rapport PDF.
+
+Le JSON.
+
+Le pipeline Joblib.
+
+Recharger le modèle via l'API et envoyer une observation JSON. Contrôler la prédiction et la probabilité retournées.
+
+Pour chaque vérification, donner les commandes éventuelles, le résultat attendu et les éléments précis à contrôler.
+
+15. INSTRUCTIONS FINALES À L'AGENT
+
+Tu dois développer SmartPrep AI comme un véritable produit logiciel, pas comme un simple exercice de programmation.
+
+Priorité 1 : rigueur statistique et qualité du moteur de recommandations par feature.
+
+Priorité 2 : preprocessing fiable, SMOTE correctement intégré et prévention absolue du Data Leakage.
+
+Priorité 3 : entraînement, évaluation, tuning, pipeline réutilisable et API de prédiction.
+
+Priorité 4 : interface moderne, exceptionnelle et facile à utiliser.
+
+Respecte les principes suivants :
+
+Explore avant de modifier.
+
+Préserve les fonctionnalités opérationnelles.
+
+Travaille sur le projet existant.
+
+Sépare les responsabilités.
+
+N'invente aucune statistique.
+
+N'invente aucun résultat d'entraînement.
+
+N'applique aucune transformation sans justification.
+
+Ne confonds jamais recommandation et opération appliquée.
+
+N'applique jamais SMOTE au test.
+
+N'utilise jamais le test pour le tuning.
+
+N'annonce jamais un test réussi sans exécution réelle.
+
+Ne remplace jamais une fonctionnalité backend manquante par une maquette.
+
+Ne laisse pas d'endpoints inutilisés ou d'actions UI sans implémentation.
+
+Documente les hypothèses et les limites.
+
+Corrige les erreurs rencontrées au lieu de les masquer.
+
+À chaque étape, indique clairement :
+
+Ce qui existait.
+
+Ce que tu as modifié.
+
+Ce que tu as ajouté.
+
+Ce qui fonctionne réellement.
+
+Les tests exécutés.
+
+Les résultats obtenus.
+
+Les limites restantes.
+
+À la fin, fournis un bilan honnête avec les commandes exactes pour lancer l'ensemble de l'application.
+
+L'application finale doit permettre de passer d'un dataset brut à un dataset préparé, de comprendre chaque décision de preprocessing, de traiter correctement le déséquilibre des classes, d'entraîner et d'évaluer plusieurs modèles, puis de réutiliser le meilleur pipeline via une API.
+
+Ne sacrifie jamais la qualité des décisions statistiques, la validité expérimentale ou l'expérience utilisateur pour terminer plus rapidement.

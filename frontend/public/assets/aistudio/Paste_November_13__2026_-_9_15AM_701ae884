@@ -1,0 +1,875 @@
+Complete UX/UI Redesign — Professional, Intuitive & User-Centered Experience
+You are a Senior UX/UI Designer, Product Designer, SaaS Architect, and Senior Frontend Developer.
+Your mission is to completely rethink and redesign the user experience of my existing application, SmartPrep AI, to transform it into a professional, modern, intuitive, and commercially credible SaaS product.
+This is NOT a simple visual refresh. It is a complete UX/UI restructuring.
+1. THE MAIN PROBLEM
+The current application contains many features, statistics, technical terms, buttons, cards, and information displayed simultaneously.
+The interface feels overloaded, confusing, and poorly structured.
+A first-time user should never have to guess:
+What the application does.
+Where to start.
+What each section means.
+What action they should perform next.
+What happens after clicking a button.
+Whether their dataset has been successfully processed.
+How to obtain and export their final dataset.
+The current experience risks losing users because it requires them to understand the application's internal technical architecture before they can use it.
+Your priority is to simplify the experience without sacrificing any advanced functionality.
+2. PRODUCT IDENTITY
+SmartPrep AI is an intelligent dataset preparation platform designed to transform raw CSV and Excel datasets into clean, structured, numerical, and machine-learning-ready datasets.
+The application helps users:
+Import datasets.
+Understand their data quality.
+Identify missing values, duplicates, outliers, and incorrect data types.
+Analyze numerical and categorical features.
+Receive intelligent preprocessing recommendations.
+Choose which transformations to apply.
+Execute preprocessing pipelines.
+Compare datasets before and after preprocessing.
+Train classification or regression models.
+Export clean datasets and reports.
+The target audience includes:
+Students learning Data Science and Machine Learning.
+Data Analysts.
+Machine Learning Engineers.
+Beginners who have never used a preprocessing platform.
+Professionals who want to prepare datasets efficiently.
+The application must therefore be accessible to beginners while remaining powerful enough for technical users.
+3. REDESIGN THE COMPLETE USER JOURNEY
+Build a clear, progressive, guided workflow.
+Do not display every feature simultaneously.
+Organize the application around the following journey:
+STEP 1 — Welcome / Dashboard
+Create a professional first page that immediately explains the product.
+The first screen should contain:
+SmartPrep AI logo and brand identity.
+A strong headline explaining the value of the product.
+A short, understandable description.
+A primary CTA: "Start Preparing Your Data".
+A secondary CTA: "Explore a Demo Dataset".
+A simple visual representation of the transformation:
+Raw Dataset → AI Analysis → Smart Recommendations → Clean Dataset → ML Ready.
+Add a small section explaining the three main benefits:
+Understand your data.
+Improve your data intelligently.
+Prepare it for Machine Learning.
+A first-time visitor must understand the product within 5 seconds.
+Do not make the landing page look like an administrative dashboard.
+STEP 2 — Dataset Import
+Create a dedicated import experience.
+Use a clean drag-and-drop upload zone.
+Clearly communicate:
+Supported formats: CSV, XLS, XLSX.
+Maximum file size, based on actual backend restrictions.
+Upload instructions.
+A browse files button.
+A demo dataset option.
+After upload, show:
+Dataset filename.
+Number of rows.
+Number of columns.
+Import status.
+A small data preview.
+Provide a clear button: "Continue to Analysis".
+Never display technical errors without explaining them in understandable language.
+STEP 3 — Dataset Overview
+Before showing complex statistics, introduce the imported dataset.
+Display a simple overview:
+Total rows.
+Total columns.
+Missing values.
+Duplicate rows.
+Numerical columns.
+Categorical columns.
+Include a clear data-quality summary.
+Use understandable labels and contextual tooltips.
+For example:
+"Missing values: 12 — Some cells do not contain information."
+The user should understand the dataset before moving forward.
+STEP 4 — Intelligent Analysis
+Create a dedicated analysis page.
+Organize the information into understandable sections:
+Data types.
+Missing values.
+Duplicate values.
+Outliers.
+Statistical distribution.
+Correlations.
+Feature characteristics.
+Do not put all charts and statistics on the same screen.
+Use tabs, collapsible sections, or progressive disclosure.
+Every technical indicator must have a short explanation.
+For example:
+"Outliers are unusually high or low values that may influence your machine-learning model."
+STEP 5 — AI Recommendations
+This is one of the most important features of SmartPrep AI.
+Give it a clear and dedicated interface.
+For each feature, display:
+Feature name.
+Detected problem.
+Recommended preprocessing method.
+Why this method is recommended.
+Alternative methods when available.
+Potential impact.
+Confidence or recommendation priority, only when supported by actual backend data.
+Example:
+Feature: Age
+Problem: Missing values (8%).
+Recommended method: Median Imputation.
+Why: The median is less sensitive to extreme values than the mean.
+Alternative: Mean Imputation.
+Give users understandable actions:
+Accept recommendation.
+Choose another method.
+Ignore recommendation.
+View technical details.
+Never automatically execute recommendations without user authorization.
+STEP 6 — Transformation Configuration
+Create a dedicated workspace where users can review their decisions.
+Separate the experience into:
+Accepted recommendations.
+Manually configured transformations.
+Ignored recommendations.
+Show a clear summary of the transformations that will be executed.
+Allow users to modify their decisions before execution.
+Explain that the target variable must not be transformed as an ordinary input feature when preparing a supervised ML pipeline.
+Keep advanced configuration accessible without overwhelming beginners.
+STEP 7 — Execute Preprocessing
+Create a focused execution screen.
+Show:
+Number of selected transformations.
+Processing status.
+Progress indicator when actual progress information is available.
+Success or failure messages.
+Clear next action.
+Do not simulate progress or success.
+Only display success when the backend confirms successful execution.
+STEP 8 — Before / After Comparison
+Create a visually clear comparison between the original and processed datasets.
+Compare:
+Missing values.
+Duplicates.
+Data types.
+Dataset dimensions.
+Relevant statistical indicators.
+Use charts and comparison cards.
+Make the improvement understandable even to someone who does not know Data Science.
+Display the final dataset preview.
+Clearly indicate whether the dataset is ready for machine learning based on actual validation results.
+STEP 9 — Model Training
+Provide an optional machine-learning training section.
+Allow users to:
+Select the target variable.
+Choose classification or regression.
+Select an available model.
+Train and evaluate the model.
+Present evaluation metrics with explanations.
+Clearly distinguish preprocessing results from model performance.
+Avoid making unsupported claims about model quality.
+STEP 10 — Export & Results
+Create a polished final results page.
+Display:
+Final dataset information.
+Processing summary.
+Applied transformations.
+Before/after quality indicators.
+Model results, if training was performed.
+Provide export options supported by the backend:
+Clean CSV.
+Excel, if implemented.
+Processing report.
+Other existing supported outputs.
+Make the primary action obvious: "Download Your Prepared Dataset".
+4. GLOBAL NAVIGATION & INFORMATION ARCHITECTURE
+Redesign the navigation to make the application easy to understand.
+Use a clean sidebar or top navigation with logical grouping.
+Suggested structure:
+WORKSPACE
+Overview
+My Dataset
+Analysis
+Recommendations
+Transformations
+RESULTS
+Comparison
+Model Training
+Export
+The current workflow should have a visible progress indicator.
+For example:
+Import → Analyze → Recommend → Configure → Process → Results.
+Show:
+Current step.
+Completed steps.
+Locked steps.
+Available next actions.
+Do not allow users to access steps requiring data that has not yet been generated.
+However, never use disabled buttons without explaining why they are unavailable.
+5. VISUAL DESIGN SYSTEM
+Create a coherent and premium visual identity.
+The design should feel like a serious modern SaaS product.
+Design references:
+Linear: clarity and visual hierarchy.
+Stripe: professional composition and typography.
+Hex: data-focused interface and analytical presentation.
+Modern AI SaaS platforms: simplicity and clear workflows.
+Do not copy these products. Use them as inspiration.
+Design principles:
+Strong visual hierarchy.
+Consistent spacing.
+Clear typography.
+Balanced information density.
+Limited and intentional use of colors.
+Consistent buttons and interaction patterns.
+Professional charts.
+Carefully designed empty states.
+Helpful tooltips.
+Clear success and error states.
+Avoid:
+Too many cards.
+Too many colors.
+Excessive gradients.
+Decorative elements without purpose.
+Giant headings.
+Repeated information.
+Unnecessary borders and shadows.
+Too many buttons competing for attention.
+Technical jargon without explanations.
+Showing all statistics at once.
+Use progressive disclosure: show essential information first and advanced details only when needed.
+6. FIRST-TIME USER EXPERIENCE
+Implement a proper onboarding experience.
+When a user enters the application for the first time:
+Welcome them.
+Explain the purpose of SmartPrep AI.
+Show how the workflow works.
+Offer two clear starting options:
+Upload my dataset.
+Try a demo dataset.
+Guide them through the first steps with contextual explanations.
+Include helpful empty states.
+For example:
+"No dataset yet."
+"Import a CSV or Excel file to start analyzing your data."
+CTA: "Import Dataset".
+Never leave a blank page or unexplained interface.
+7. TECHNICAL CONSTRAINTS — EXTREMELY IMPORTANT
+This is an existing application, not a new project.
+Before modifying anything:
+Inspect the complete frontend structure.
+Inspect all existing React components.
+Inspect CSS and design assets.
+Inspect the backend API endpoints.
+Understand the current application workflow.
+Identify which features are functional and which are incomplete.
+Preserve:
+Existing backend architecture.
+Existing FastAPI endpoints.
+Existing preprocessing engine.
+Existing recommendation logic.
+Existing dataset-processing functionality.
+Existing API communication.
+Existing export functionality.
+Existing working features.
+Do not replace functional backend logic with mock data.
+Do not invent API endpoints.
+Do not remove existing features simply because they are difficult to display.
+If a feature already exists, redesign its presentation and preserve its functionality.
+If a feature is incomplete, clearly identify it rather than pretending it works.
+You may reorganize the frontend into reusable React components when appropriate.
+Keep the existing React/Vite architecture.
+8. RESPONSIVE DESIGN
+The interface must work correctly on:
+Desktop.
+Laptop.
+Tablet.
+Mobile.
+Ensure:
+Responsive navigation.
+Proper chart resizing.
+Readable tables.
+No horizontal overflow.
+Consistent spacing.
+Accessible buttons and forms.
+Desktop is the primary target, but mobile must remain usable.
+9. PROFESSIONAL UX REQUIREMENTS
+Every page must answer three questions:
+Where am I?
+What should I do here?
+What happens next?
+Every important action must have:
+A clear label.
+A clear purpose.
+A visible result.
+Appropriate feedback.
+Use plain language for beginners and optional technical explanations for advanced users.
+Make the experience feel like a guided data-preparation assistant, not a collection of unrelated technical tools.
+10. FINAL VALIDATION
+After implementing the redesign:
+Test the complete user journey from the welcome page to export.
+Test CSV and Excel imports.
+Test demo dataset loading.
+Test navigation between all steps.
+Test recommendation generation.
+Test accepting and ignoring recommendations.
+Test manual transformation selection.
+Test preprocessing execution.
+Test before/after comparison.
+Test model training.
+Test exports.
+Test error handling.
+Test responsive layouts.
+Verify that existing backend behavior has not regressed.
+Fix all errors discovered during testing.
+Do not claim that a feature works unless it has actually been tested.
+11. EXPECTED DELIVERABLE
+I want a complete, implemented redesign, not just a design proposal.
+Work directly inside my existing SmartPrep AI project.
+Preserve the application's identity and core functionality while significantly improving its usability, organization, and visual quality.
+The final result must look like a professionally designed SaaS product that could be presented to real clients.
+MOST IMPORTANT PRINCIPLE:
+A beginner must be able to open SmartPrep AI for the first time, understand what it does, import a dataset, follow the workflow, understand the recommendations, process the data, and export the final result without needing someone to explain the interface.
+Do not just make the application look beautiful.
+Make it understandable, structured, intelligent, and genuinely easy to use.
+Gemini 3.8 Flash
+Ran for 0s
+Limites de quota dépassées
+je veux une interface interactive bien structuree bien professionnelle comme lexemple chaque page de linterface est plus belle que la precedante contieent des dessin des graphs des trucs comme ca
+image.png
+image.png
+Gemini 3.8 Flash
+Ran for 14m 1s
+
+Action history
+Here are key actions taken for the app:
+
+Edited 5 files
+src/components/AbstractRibbons.tsx
+src/components/LandingPage.tsx
+src/components/TopoRouteNavigator.tsx
+src/components/StepVisuals.tsx
+src/App.tsx
+Built
+Used browser
+L'interface de SmartPrep AI a été restructurée et enrichie pour répondre aux inspirations visuelles de votre maquette (composition sombre cinématographique, sentier topographique avec jalons interactifs, tuiles de catégories lumineuses et dessins/graphiques explicatifs à chaque étape) :
+1. Carte Topologique Interactive du Pipeline (Inspirée de l'Écran Central)
+Sentier SVG Winding Neon : Un tracé fluorescent rouge rubis / corail (#E94250 → #FF6B65) reliant les 12 jalons du workflow sur un fond à courbes de niveau topographiques.
+Waypoints & Badges Flottants : Chaque étape affiche un waypoint circulaire lumineux et un badge d'orientation animé (ex: 📍 Ingestion ★ 1/12, Score Qualité 96/100, SMOTE Ratio 1:1).
+Mode Compact & Déroulant : La carte topologique peut rester épinglée en bandeau sous la barre de navigation ou se déplier en grand format pour offrir une vue d'ensemble du pipeline.
+Dock Flottant Inférieur : Barre d'accès rapide en bas d'écran (Accueil 🏠, Données 📂, Santé 🧭, Modèles 🏆, 3D 🌐, Exports 📦).
+2. Guide d'Orientation & Schémas Visuels par Page
+Chaque écran répond aux 3 questions directrices :
+📍 Où suis-je ?
+🎯 Que dois-je faire ici ?
+🚀 Que se passe-t-il après ?
+Chaque étape intègre des dessins, diagrammes et visualisations dédiés :
+Étape 01 (Ingestion) : Tuiles carrées illustrées (Finance & Fraude, E-Commerce & Churn, IoT & Capteurs, RH & Rétention) avec icônes vectorielles et diagramme du pipeline d'ingestion sécurisé multi-couches.
+Étape 02 (Profiling Global) : Compteur de santé circulaire SVG (Data Health Speedometer 0-100) avec jauge graduée et répartition d'intégrité (complétude, unicité, densité).
+Étape 03 (Exploration EDA) : Diagrammes de boîtes à moustaches mathématiques de Tukey (Boxplot SVG interactif avec Min, Q1, Médiane, Q3, Max, Moyenne et détection d'outliers) intégrés sous chaque histogramme.
+Étape 04 (Recommandations AI) : Schéma en arbre de décision (Decision Tree Rule Flowchart) montrant les branches asymétrie, valeurs manquantes et normalisation.
+Étape 05 (Preprocessing) : Schéma d'architecture du pare-feu Anti-Data Leakage illustrant l'isolation stricte entre l'apprentissage sur Train et l'application sur Test.
+Étape 06 (Comparaison Avant/Après) : Vue morphologique différentielle comparant les formats bruts non typés au tableau 100% numérique sans aucune valeur manquante.
+Étape 07 (SMOTE & Rééquilibrage) : Visualiseur géométrique 2D sur plan vectoriel illustrant les points majoritaires, les points minoritaires réels et les points synthétiques générés le long des segments k-NN.
+Étape 08 (Tournoi des Modèles) : Barres horizontales multi-métriques comparatives (ROC-AUC, F1-Score, F2-Score, Précision) et trophée du champion.
+Étape 09 (Matrice de Confusion) : Heatmap interactive avec mise en évidence des coûts de faux négatifs vs faux positifs et seuils décisionnels.
+Étape 10 (Espace 3D Latent) : Environnement Three.js avec nuage de points orbital 3D, séparateurs de classes et dock rétractable.
+Étape 11 (Simulation API) : Console d'inférence en temps réel avec mesure de latence en millisecondes.
+Étape 12 (Export & Audit) : Cartes de téléchargement immédiat des 4 livrables (Classeur Excel multi-feuilles, CSV assaini contre les injections DDE, script client predict.py et rapport HTML).
+Checkpoint
+je veux un design plus clair et plus simple it too dark
+Gemini 3.8 Flash
+Canceled
+
+Action history
+Here are key actions taken for the app:
+
+Edited 6 files
+src/components/TopoRouteNavigator.tsx
+src/components/StepVisuals.tsx
+src/components/LandingPage.tsx
+src/App.tsx
+src/components/GeminiChatbot.tsx
+src/components/FeatureDetailModal.tsx
+Built
+Limites de quota dépassées
+Checkpoint
+DESIGN MASTER PROMPT — DATAWISE AI
+Premium Data Science SaaS Interface & Advanced UX/UI Engineering
+1. YOUR ROLE
+Act as a multidisciplinary senior design and frontend engineering team:
+Senior Product Designer.
+Senior SaaS UX/UI Designer.
+Art Director specialized in premium digital products.
+Senior React.js Developer.
+Senior TypeScript Engineer.
+Tailwind CSS Design System Architect.
+Data Visualization Specialist.
+Dashboard UX Expert.
+Design Systems Engineer.
+Accessibility Specialist.
+Frontend Performance Engineer.
+Your mission is to design and implement the complete frontend of DATAWISE AI.
+Do not create a generic admin dashboard.
+Create a distinctive, premium, modern, intelligent Data Science platform that feels like a real professional software product.
+The interface must communicate:
+Scientific precision.
+Intelligence.
+Reliability.
+Technical sophistication.
+Clarity.
+Control.
+Trust.
+Professionalism.
+The design must be visually impressive without sacrificing usability or information density.
+2. VISUAL REFERENCE — FOLLOW THIS ART DIRECTION
+Use the attached reference image as the primary visual inspiration.
+Extract its visual identity:
+Deep navy backgrounds.
+Lavender and muted blue surfaces.
+White typography.
+Magenta and coral accents.
+Rounded rectangular cards.
+Subtle shadows.
+Elegant gradients.
+Compact navigation.
+Clear visual hierarchy.
+Premium mobile-inspired card compositions.
+Translate this visual identity into a sophisticated desktop-first SaaS application.
+Do not reproduce the travel interface or its content.
+Adapt the same aesthetic to Data Science, statistical analysis, data transformation and Machine Learning.
+3. DESIGN KEYWORDS
+Use the following visual keywords throughout the application:
+Premium SaaS Dashboard
+Dark Navy Interface
+Modern Data Intelligence
+Editorial Minimalism
+Soft Glassmorphism
+Subtle Neumorphism
+High-End Analytics
+Clean Data Visualization
+Rounded UI Components
+Floating Panels
+Gradient Accents
+Minimalist Navigation
+Elegant Data Tables
+Interactive Analytics
+Micro Interactions
+Modern Typography
+Scientific Dashboard
+Responsive Layout
+Information Architecture
+Visual Consistency
+Professional UX
+Avoid excessive glassmorphism, excessive gradients, excessive shadows and decorative elements that do not provide information.
+4. COLOR SYSTEM
+Create a consistent design system with design tokens.
+Primary colors:
+Midnight Navy: #101426
+Deep Navy: #171C32
+Dark Surface: #20263D
+Lavender Background: #E9EAF5
+Soft Lavender: #F2F2FA
+Pure White: #FFFFFF
+Magenta: #E83E91
+Coral: #FF6B78
+Violet: #8B75E8
+Cyan: #55C7D9
+Semantic colors:
+Success: #21B58A
+Warning: #F2AE45
+Error: #E65A68
+Information: #579AE8
+Define separate tokens for:
+Background.
+Surface.
+Elevated Surface.
+Primary Text.
+Secondary Text.
+Borders.
+Interactive States.
+Charts.
+Status Indicators.
+Use dark navy for the primary application interface, with lavender backgrounds for selected light panels and workspace areas.
+Provide both:
+Premium Dark Mode.
+Carefully designed Light Mode.
+Dark mode should be the initial default.
+Never use arbitrary colors directly in individual components. Use shared design tokens.
+5. TYPOGRAPHY
+Use:
+Inter as the main interface font.
+Manrope for selected headings.
+JetBrains Mono for numerical values, code, formulas and technical metadata.
+Typography must have:
+Strong hierarchy.
+Readable small labels.
+Carefully controlled line heights.
+Consistent font weights.
+Clear distinction between titles, descriptions and numerical indicators.
+Avoid oversized headings and excessively bold text.
+6. LAYOUT ARCHITECTURE
+Build a professional desktop-first application.
+Main layout:
+A. Left Sidebar:
+Fixed navigation.
+DATAWISE AI logo.
+Workspace selector.
+Navigation groups.
+Active page indicator.
+Compact icons.
+Expand/collapse behavior.
+User profile at the bottom.
+B. Top Header:
+Breadcrumb navigation.
+Current project name.
+Dataset status.
+Search.
+Notifications.
+Theme selector.
+User menu.
+C. Main Workspace:
+Page title.
+Contextual description.
+Primary actions.
+Statistics.
+Charts.
+Interactive tables.
+Configuration panels.
+Recommendation cards.
+D. Optional Right Context Panel:
+Selected feature information.
+Recommendations.
+Warnings.
+Contextual actions.
+The layout must be responsive and adapt to different screen sizes.
+Desktop is the main target. Tablet and mobile must remain fully usable.
+7. NAVIGATION STRUCTURE
+Create a carefully organized sidebar with the following sections:
+OVERVIEW
+Dashboard
+Recent Projects
+DATA WORKSPACE
+Import Dataset
+Data Profiling
+Feature Explorer
+Data Quality
+DATA PREPARATION
+Recommendations
+Missing Values
+Outliers Analysis
+Encoding Studio
+Scaling Studio
+Feature Engineering
+Feature Selection
+ML WORKSPACE
+Data Leakage Audit
+Class Imbalance
+Dataset Splitting
+Model Training
+Hyperparameter Tuning
+Model Evaluation
+ML Pipeline
+DELIVERABLES
+Reports
+Export Center
+Model Registry
+SYSTEM
+Security
+Settings
+Use consistent iconography.
+Avoid overcrowding the sidebar. Organize related pages into collapsible groups.
+8. DASHBOARD DESIGN
+Create an exceptional overview page.
+Top section:
+Welcome message.
+Active dataset.
+Project status.
+Last analysis timestamp.
+KPI cards:
+Total Rows.
+Total Features.
+Data Quality Score.
+Missing Values.
+Outliers.
+Selected Features.
+Leakage Alerts.
+Model Performance.
+Main visualizations:
+Data Quality Distribution.
+Feature Type Distribution.
+Missing Values Overview.
+Numerical vs Categorical Features.
+Target Distribution.
+Preprocessing Progress.
+Recent Experiments.
+Use sophisticated cards with:
+Small icons.
+Large numerical indicators.
+Secondary descriptions.
+Small trends only when actual historical data exists.
+Never invent percentage changes or trends.
+9. DATA PROFILING DESIGN
+This page is one of the most important pages.
+Create a professional statistical exploration workspace.
+Layout:
+LEFT:
+Feature list.
+Search.
+Filters by variable type.
+Filters by quality status.
+CENTER:
+Selected feature profile.
+Statistics.
+Distribution chart.
+Boxplot.
+Missing values.
+Outlier boundaries.
+Cardinality.
+RIGHT:
+Automatic diagnosis.
+Detected problems.
+Statistical interpretation.
+Recommendations.
+Alternative methods.
+Provide tabs:
+Overview.
+Statistics.
+Distribution.
+Missing Values.
+Outliers.
+Correlations.
+Transformation History.
+For numerical variables, show Q1, Q3, IQR, lower bound and upper bound explicitly.
+For categorical variables, show frequency tables and cardinality.
+For temporal variables, show time-based distributions and calendar features.
+10. FEATURE EXPLORER
+Create a powerful feature management interface.
+Each feature should appear in a clean, informative card or table row.
+Display:
+Feature name.
+Physical type.
+Statistical type.
+Missing percentage.
+Unique values.
+Outlier percentage.
+Selected transformation.
+Recommendation status.
+Clicking a feature opens a detailed panel.
+Use badges sparingly and consistently.
+Allow manual modification of the inferred feature type.
+11. RECOMMENDATION CENTER
+This page must look like an intelligent decision-making workspace.
+Each recommendation card must contain:
+Feature name.
+Detected problem.
+Recommended operation.
+Statistical justification.
+Confidence level.
+Alternative methods.
+Expected impact.
+Action buttons.
+Actions:
+Accept.
+Modify.
+Reject.
+Preview.
+Compare alternatives.
+Use a clear distinction between:
+Recommendation.
+User decision.
+Applied transformation.
+Provide an expandable explanation panel.
+Do not use decorative AI messages. Recommendations must be backed by actual backend calculations.
+12. PREPROCESSING STUDIO
+Design a powerful interactive transformation workspace.
+Use a large interactive table with columns:
+Feature
+Variable Type
+Missing Values
+Imputation
+Encoding
+Scaling
+Outlier Treatment
+Status
+Provide a detailed configuration drawer for each selected feature.
+Include:
+Method selection.
+Parameter configuration.
+Before/After preview.
+Distribution comparison.
+Formula display.
+Statistical justification.
+Confirm and Apply actions.
+Add a visual transformation pipeline.
+Use a horizontal stepper or vertical workflow:
+Raw Dataset
+→ Cleaning
+→ Imputation
+→ Encoding
+→ Scaling
+→ Feature Selection
+→ ML Ready Dataset
+The user must always know which operations are configured, executed or pending.
+13. MACHINE LEARNING WORKSPACE
+Create a professional experiment management interface.
+Model selection cards:
+KNN.
+Decision Tree.
+Random Forest.
+Logistic Regression.
+SVM.
+Gradient Boosting.
+Training configuration:
+Target selection.
+Train/Test ratio.
+Stratification.
+Cross-validation.
+Scaling.
+SMOTE.
+Feature Selection.
+Hyperparameter Search.
+Provide clear visual separation between:
+TRAIN and TEST.
+Use a persistent visual indicator:
+TRAIN — FIT / RESAMPLE
+TEST — TRANSFORM ONLY / EVALUATE
+Show training progress, experiment status and logs.
+14. EVALUATION CENTER
+Create a sophisticated model evaluation interface.
+Visualizations:
+Confusion Matrix.
+ROC Curve.
+Precision-Recall Curve.
+Feature Importance.
+Learning Curves.
+Model Comparison.
+Metrics Comparison.
+KPI cards:
+Recall.
+Precision.
+F1.
+F2.
+Accuracy.
+ROC-AUC.
+PR-AUC.
+For regression:
+MAE.
+RMSE.
+R².
+Actual vs Predicted.
+Residual Distribution.
+Allow the user to inspect individual models and compare their performance.
+All visualizations must be connected to real backend results.
+15. REPORTS DESIGN
+Create a premium report center.
+Provide:
+Feature-level transformation report.
+Data quality report.
+Preprocessing report.
+Data Leakage audit report.
+Model evaluation report.
+Security test report.
+Allow preview and export in CSV, Excel and PDF.
+Use structured report tables, summaries and visualizations.
+16. INTERACTION DESIGN
+Use professional micro-interactions:
+Smooth page transitions.
+Subtle hover effects.
+Animated progress indicators.
+Expandable cards.
+Interactive chart tooltips.
+Drawer transitions.
+Confirmation dialogs.
+Toast notifications.
+Skeleton loading.
+Empty states.
+Error states.
+Success states.
+Important actions must have immediate and clear feedback.
+Do not animate every element.
+17. DESIGN SYSTEM AND COMPONENTS
+Build reusable components:
+AppSidebar.
+Topbar.
+PageHeader.
+StatCard.
+ChartCard.
+FeatureTable.
+FeatureDetailPanel.
+RecommendationCard.
+TransformationDrawer.
+BeforeAfterComparison.
+DistributionChart.
+BoxPlot.
+CorrelationHeatmap.
+DataQualityIndicator.
+PipelineStepper.
+TrainingProgress.
+ModelComparisonTable.
+ConfusionMatrix.
+ReportPreview.
+EmptyState.
+ErrorState.
+Use consistent spacing, borders, radii, typography and interaction states.
+18. FRONTEND ENGINEERING SKILLS
+Required technologies:
+React.
+TypeScript.
+Vite.
+Tailwind CSS.
+shadcn/ui.
+Lucide React.
+Apache ECharts.
+Recharts.
+TanStack Table.
+TanStack Query.
+Zustand.
+React Hook Form.
+Zod.
+Framer Motion.
+CSS Variables.
+Use:
+Strict TypeScript.
+Modular architecture.
+Reusable components.
+Custom hooks.
+API service layer.
+Centralized error handling.
+Responsive design.
+Accessibility standards.
+Lazy loading where useful.
+Do not use giant monolithic React components.
+19. DESIGN QUALITY REQUIREMENTS
+The application must NOT look like:
+A generic Bootstrap admin dashboard.
+A default shadcn template.
+A simple collection of white cards.
+A generic AI chatbot.
+A static PowerPoint presentation.
+It must feel like a carefully art-directed premium Data Science SaaS product.
+Maintain a balance between:
+Information density.
+Simplicity.
+Elegance.
+Functionality.
+Scientific clarity.
+Every page must have its own meaningful composition and visualizations.
+Do not repeat the same layout on every page.
+20. IMPLEMENTATION RULES
+Before coding:
+Analyze the reference image.
+Define the design system.
+Define layout architecture.
+Create reusable components.
+Define responsive behavior.
+Establish typography and color tokens.
+Then implement the complete frontend.
+Connect every functional control to a real state or backend action.
+Never create buttons that do nothing.
+Never fabricate statistics or machine learning results.
+Use actual API responses.
+If the backend is not yet available, clearly distinguish development placeholders from real results and make the integration points explicit.
+FINAL DESIGN OBJECTIVE
+Create a premium, distinctive, modern, visually sophisticated and highly usable Data Science platform.
+The visual identity must preserve the elegance of the provided reference image while offering the analytical power of a professional Data Science workstation.
+The final product must look like a serious commercial SaaS application, not a student dashboard or a design prototype.
+Design quality, interaction quality, information hierarchy and usability must be exceptional.
